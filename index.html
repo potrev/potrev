@@ -5199,6 +5199,8 @@ function durasiTes(tes, c) { return durasiTeks(durasiTesMs(tes, c) / 60000); }
 const jenisModulUI = m => (m && m.jenis === 'asesmen' ? 'asesmen' : 'psikotes');
 const NAMA_TES = t => (t === 'asesmen' ? 'Assessment Center' : TES[t] ? TES[t].nama : t);
 // Nama tes untuk peserta: fungsi tesnya (misalnya "Intelegensi"), bukan nama alat tes.
+// Tes yang durasi dan sisa waktunya tidak ditampilkan ke peserta (kecuali hitung mundur hafalan IST).
+const DURASI_TERSEMBUNYI = ['ist', 'mekanik', 'kraepelin', 'pauli'];
 const NAMA_PESERTA = t => (t === 'asesmen' ? 'Simulasi Manajerial' : (TES[t] && TES[t].fungsi) || 'Psikotes');
 // Memuat isi tes dari server sekali saja. Panggilan yang datang bersamaan (pramuat dan tombol mulai) menunggu permintaan yang sama.
 // diam: gagal tanpa pesan (dipakai saat pramuat).
@@ -5789,7 +5791,7 @@ function bannerLanjutan() {
   const c = cuplikanLanjut();
   if (c && !(td && td.kode === P.kode && td.tes === c.tes)) {
     const sisa = c.tes === 'ist' ? 60000 : Math.max(0, durasiTesMs(c.tes, P.state.cfg[c.tes]) - c.berlaluKini);
-    html += `<div class="notis peringatan banner"><div><b>Tes ${NAMA_PESERTA(c.tes)} sedang berjalan.</b> ${c.tes === 'ist' ? 'Waktu subtes yang sedang dikerjakan tetap berjalan selama Anda terputus.' : c.tes === 'mekanik' ? (sisa > 0 ? 'Waktu tes tetap berjalan selama Anda terputus.' : 'Waktu tes sudah habis; jawaban yang tersimpan akan langsung dikirim.') : sisa > 0 ? `Waktu tes tetap berjalan selama Anda terputus; sisa sekitar ${durasiTeks(sisa / 60000)}.` : 'Waktu tes sudah habis; jawaban yang tersimpan akan langsung dikirim.'}</div>
+    html += `<div class="notis peringatan banner"><div><b>Tes ${NAMA_PESERTA(c.tes)} sedang berjalan.</b> ${c.tes === 'ist' ? 'Waktu subtes yang sedang dikerjakan tetap berjalan selama Anda terputus.' : DURASI_TERSEMBUNYI.includes(c.tes) ? (sisa > 0 ? 'Waktu tes tetap berjalan selama Anda terputus.' : 'Waktu tes sudah habis; jawaban yang tersimpan akan langsung dikirim.') : sisa > 0 ? `Waktu tes tetap berjalan selama Anda terputus; sisa sekitar ${durasiTeks(sisa / 60000)}.` : 'Waktu tes sudah habis; jawaban yang tersimpan akan langsung dikirim.'}</div>
       <button class="tombol utama kecil" data-aksi="lanjutkan-tes">${sisa > 0 ? 'Lanjutkan tes' : 'Kirim jawaban'}</button></div>`;
   }
   return html;
@@ -5817,9 +5819,11 @@ function vDaftarTes(pesan) {
 function kartuTes(tes, i, berikut) {
   const c = P.state.cfg[tes], sudah = P.state.selesai.includes(tes), cup = cuplikanLanjut(), jalan = !sudah && cup && cup.tes === tes, giliran = jalan || (tes === berikut && !(cup && cup.tes !== tes));
   // Fakta singkat untuk peserta: jumlah soal, jenis soal, dan waktu. Tanpa nama alat tes maupun rincian teknisnya.
+  // Tes Intelegensi dan Daya Tahan Kerja tidak menampilkan durasi ke peserta (DURASI_TERSEMBUNYI).
   const waktu = ['Total waktu', durasiTes(tes, c)], pilihan = ['Jenis soal', 'Pilihan'];
-  const fakta = tes === 'ist' ? [['Soal', istJumlahSoal()], ['Perkiraan waktu', durasiTes(tes, c)]]
-    : tes === 'disc' ? [['Soal', 24], pilihan, waktu] : tes === 'papi' ? [['Soal', 90], pilihan, waktu] : tes === 'msdt' ? [['Soal', 64], pilihan, waktu] : tes === 'mekanik' ? [['Soal', 20], pilihan, waktu] : [waktu];
+  const fakta = tes === 'ist' ? [['Soal', istJumlahSoal()]]
+    : tes === 'disc' ? [['Soal', 24], pilihan, waktu] : tes === 'papi' ? [['Soal', 90], pilihan, waktu] : tes === 'msdt' ? [['Soal', 64], pilihan, waktu] : tes === 'mekanik' ? [['Soal', 20], pilihan]
+    : DURASI_TERSEMBUNYI.includes(tes) ? [['Jenis soal', 'Penjumlahan angka']] : [waktu];
   return `<article class="lembar kartu${giliran ? ' giliran' : ''}">
     <div class="kartu-kepala"><h2><span class="no-tes">${i + 1}</span>Tes ${NAMA_PESERTA(tes)}</h2>${sudah ? '<span class="chip ok">Selesai</span>' : jalan ? '<span class="chip draf">Sedang berjalan</span>' : giliran ? '<span class="chip biru">Berikutnya</span>' : '<span class="chip">Menunggu</span>'}</div>
     <p class="desk">${esc(TES[tes].desk)}</p>
@@ -5853,7 +5857,7 @@ function panelKonfirmasi(tes) {
   const c = P.state.cfg[tes];
   return `<div class="lembar konfirmasi" id="konfirmasi" hidden>
     <h3>Mulai tes sekarang?</h3>
-    <p>Tes berlangsung ${durasiTes(tes, c)}. Layar akan menjadi penuh${P.state.batch.kamera ? ' dan kamera mengambil foto berkala' : ''}. Pastikan baterai cukup dan Anda tidak akan terganggu.</p>
+    <p>${DURASI_TERSEMBUNYI.includes(tes) ? 'Tes berakhir sendiri saat waktunya habis.' : `Tes berlangsung ${durasiTes(tes, c)}.`} Layar akan menjadi penuh${P.state.batch.kamera ? ' dan kamera mengambil foto berkala' : ''}. Pastikan baterai cukup dan Anda tidak akan terganggu.</p>
     <div class="aksi"><button class="tombol sekunder" data-aksi="batal-mulai">Batal</button>
     <button class="tombol utama" data-aksi="mulai" data-tes="${tes}">Ya, mulai tes</button></div>
   </div>`;
@@ -5871,7 +5875,7 @@ function vInstruksiIST() {
   render(kepala() + `<main class="wrap">
     ${tKembali('Daftar tes', 'data-aksi="daftar-tes"')}
     <div class="tumpuk"><h1>Petunjuk tes ${NAMA_PESERTA('ist')}</h1></div>
-    ${P.state.batch.mode === 'Uji coba' ? notis('Durasi singkat (uji coba). Hasil ditandai "Uji coba".', 'peringatan') : ''}
+    ${P.state.batch.mode === 'Uji coba' ? notis('Ini uji coba. Hasil ditandai "Uji coba".', 'peringatan') : ''}
     <div class="instruksi">
       <section class="lembar tumpuk" style="gap:18px">
         <h2>Cara mengerjakan</h2>
@@ -5882,7 +5886,6 @@ function vInstruksiIST() {
           <li>Siapkan kertas dan alat tulis untuk menghitung.</li></ul>
       </section>
       <aside class="sisi">
-        <div class="lembar contoh"><h3>Waktu tiap subtes</h3><ol class="ist-waktu-daftar">${c.menit.map((m, i) => `<li><span>Subtes ${i + 1}</span><b>${i === c.menit.length - 1 ? durasiTeks(c.hafalMenit) + ' + ' : ''}${durasiTeks(m)}</b></li>`).join('')}</ol></div>
         <div class="aksi" style="flex-direction:column;align-items:stretch"><button class="tombol utama" data-aksi="tanya-mulai">Mulai tes</button></div>
         ${panelKonfirmasi('ist')}
       </aside>
@@ -5900,20 +5903,20 @@ function vInstruksi(tes) {
   const langkah = K ? [
     'Layar menampilkan satu lajur angka. Kerjakan <b>dari bawah ke atas</b>.',
     'Jumlahkan dua angka yang bersebelahan, lalu ketik <b>angka terakhir</b> dari hasilnya. Contoh: 8 + 7 = 15, ketik <b>5</b>.',
-    `Setiap ${c.detikPerLajur} detik muncul aba-aba <b>PINDAH</b>. Lajur langsung berganti walaupun lajur sebelumnya belum selesai.`,
+    'Secara berkala muncul aba-aba <b>PINDAH</b>. Lajur langsung berganti walaupun lajur sebelumnya belum selesai.',
     'Salah ketik? Tekan <b>Koreksi</b> untuk menghapus jawaban terakhir, lalu ketik ulang.',
-    `Kerjakan secepat dan seteliti mungkin. Tes berakhir sendiri setelah ${c.jumlahLajur} lajur.`
+    'Kerjakan secepat dan seteliti mungkin. Tes berakhir sendiri.'
   ] : [
     'Angka tersusun memanjang. Kerjakan <b>dari atas ke bawah</b>.',
     'Jumlahkan dua angka yang bersebelahan, lalu ketik <b>angka terakhir</b> dari hasilnya. Contoh: 6 + 9 = 15, ketik <b>5</b>.',
-    `Setiap ${durasiTeks(c.menitPerPeriode)} muncul tanda <b>GARIS</b>. Itu hanya penanda waktu; teruskan bekerja tanpa berhenti.`,
+    'Secara berkala muncul tanda <b>GARIS</b>. Itu hanya penanda; teruskan bekerja tanpa berhenti.',
     'Salah ketik? Tekan <b>Koreksi</b> untuk menghapus jawaban terakhir, lalu ketik ulang.',
-    `Bekerjalah dengan tempo yang bisa Anda pertahankan selama ${durasiTes(tes, c)}. Tes berakhir sendiri.`
+    'Bekerjalah dengan tempo yang bisa Anda pertahankan sampai tes berakhir sendiri.'
   ];
   render(kepala() + `<main class="wrap">
     ${tKembali('Daftar tes', 'data-aksi="daftar-tes"')}
     <div class="tumpuk"><h1>Petunjuk tes ${NAMA_PESERTA(tes)}</h1></div>
-    ${P.state.batch.mode === 'Uji coba' ? notis('Durasi singkat (uji coba). Hasil ditandai "Uji coba".', 'peringatan') : ''}
+    ${P.state.batch.mode === 'Uji coba' ? notis(DURASI_TERSEMBUNYI.includes(tes) ? 'Ini uji coba. Hasil ditandai "Uji coba".' : 'Durasi singkat (uji coba). Hasil ditandai "Uji coba".', 'peringatan') : ''}
     <div class="instruksi">
       <section class="lembar tumpuk" style="gap:18px">
         <h2>Cara mengerjakan</h2>
@@ -7401,8 +7404,8 @@ function bangunLayarTes() {
       <div class="tes-judul">${NAMA_PESERTA(T.tes)}${label ? `<span class="chip biru">${label}</span>` : ''}</div>
       <div class="tes-kanan">${T.proktor ? '<span class="tes-peringatan" id="t-peringatan"></span>' : ''}<span class="tes-posisi" id="t-posisi"></span>${T.jenis === 'latihan' ? '<button class="tombol teks kecil" data-aksi="hentikan-latihan">Hentikan</button>' : ''}</div>
     </div>
-    <div class="bar" aria-hidden="true"><i id="t-total"></i></div>
-    <div class="bar bagian" aria-hidden="true"><i id="t-bagian"></i></div>
+    <div class="bar" aria-hidden="true" style="display:none"><i id="t-total"></i></div>
+    <div class="bar bagian" aria-hidden="true" style="display:none"><i id="t-bagian"></i></div>
     <div class="strip-wadah"><div class="strip" id="t-strip"></div>
       <p class="penuh" id="t-penuh" hidden>Lajur ini sudah habis. Tunggu aba-aba PINDAH.</p>
       <div class="aba" id="t-aba" hidden></div></div>
@@ -7488,16 +7491,15 @@ function tick() {
   if (T.tes === 'kraepelin') {
     const per = T.cfg.detikPerLajur * 1000, n = T.cfg.jumlahLajur, c = Math.min(n - 1, Math.floor(el / per));
     if (c !== T.aktif) { T.aktif = c; T.dihapus = {}; gambarStrip(); aba('PINDAH', 'pindah', 650); simpanProgres(true); }
-    setBar(el / total, (el % per) / per);
-    teksPosisi(`Lajur ${c + 1} / ${n}`);
+    // Sisa waktu dan jumlah lajur tidak ditampilkan ke peserta.
+    teksPosisi(`Lajur ${c + 1}`);
   } else {
     const per = Math.round(T.cfg.menitPerPeriode * 60000), P2 = jumlahPeriode(T.cfg), p = Math.min(P2 - 1, Math.floor(el / per));
     if (p !== T.aktif) {
       for (let q = T.aktif; q < p; q++) T.batas[q] = T.jawaban.length;
       T.aktif = p; T.dihapus = {}; gambarStrip(); aba('<span>GARIS</span>', 'garis', 1100); simpanProgres(true);
     }
-    setBar(el / total, (el - p * per) / per);
-    teksPosisi(`Periode ${p + 1} / ${P2}`);
+    teksPosisi(`Periode ${p + 1}`);
   }
 }
 function setBar(a, b) { if (!T || !T.el) return; T.el.total.style.width = (a * 100).toFixed(2) + '%'; T.el.bagian.style.width = (b * 100).toFixed(2) + '%'; }
@@ -7854,7 +7856,7 @@ function istTombol(e) {
 }
 function gambarIST() {
   const b = $('#ist-badan'); if (!b || !T) return;
-  const f = T.ist, s = istSub(), n = s.soal.length, menit = T.cfg.menit[f.i];
+  const f = T.ist, s = istSub(), n = s.soal.length;
   $('#ist-sub').textContent = `Subtes ${f.i + 1} dari ${T.konten.length}`;
   T.el.posisi.classList.remove('kritis'); T.istKritis = false;
   if (f.fase === 'petunjuk' && s.k === 'me') {
@@ -7862,7 +7864,7 @@ function gambarIST() {
     b.innerHTML = `<div class="ist-lembar">
       <p class="ist-eyebrow">Petunjuk subtes ${f.i + 1} · tahap 1 dari 2</p>
       <h2>Menghafal kata</h2>
-      <p class="ist-meta">Waktu menghafal ${durasiTeks(T.cfg.hafalMenit)}, lalu ${n} soal dengan waktu ${durasiTeks(menit)}.</p>
+      <p class="ist-meta">Waktu menghafal ${durasiTeks(T.cfg.hafalMenit)}, lalu ${n} soal.</p>
       <p>Setelah Anda menekan tombol di bawah, akan muncul daftar kata. Hafalkan kata-kata itu sebaik mungkin selama ${durasiTeks(T.cfg.hafalMenit)}.</p>
       <p>Saat waktu habis, daftar ditutup dan tidak bisa dibuka lagi. Setelah itu muncul petunjuk dan contoh cara menjawab soal.</p>
       <p class="ist-catatan">Waktu menghafal mulai berjalan setelah Anda menekan tombol di bawah.</p>
@@ -7873,7 +7875,7 @@ function gambarIST() {
     b.innerHTML = `<div class="ist-lembar">
       <p class="ist-eyebrow">Petunjuk subtes ${f.i + 1} · tahap 2 dari 2</p>
       <h2>${esc(s.judul)}</h2>
-      <p class="ist-meta">Soal ${s.soal[0].n}–${s.soal[n - 1].n} (${n} soal), waktu ${durasiTeks(menit)}.</p>
+      <p class="ist-meta">Soal ${s.soal[0].n}–${s.soal[n - 1].n} (${n} soal).</p>
       <p>Waktu menghafal sudah habis dan daftar kata sudah ditutup. Sekarang jawab soal berdasarkan kata-kata yang Anda hafalkan.</p>
       ${s.petunjuk.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}
       ${istContoh(s)}
@@ -7884,7 +7886,7 @@ function gambarIST() {
     b.innerHTML = `<div class="ist-lembar">
       <p class="ist-eyebrow">Petunjuk subtes ${f.i + 1}</p>
       <h2>${esc(s.judul)}</h2>
-      <p class="ist-meta">Soal ${s.soal[0].n}–${s.soal[n - 1].n} (${n} soal), waktu ${durasiTeks(menit)}${s.k === 'me' ? `, didahului ${durasiTeks(T.cfg.hafalMenit)} menghafal` : ''}.</p>
+      <p class="ist-meta">Soal ${s.soal[0].n}–${s.soal[n - 1].n} (${n} soal)${s.k === 'me' ? `, didahului ${durasiTeks(T.cfg.hafalMenit)} menghafal` : ''}.</p>
       ${s.petunjuk.map(p => `<p>${esc(p)}</p>`).join('')}
       ${istContoh(s)}
       <p class="ist-catatan">Waktu belum berjalan. Waktu mulai dihitung setelah Anda menekan tombol di bawah, dan subtes berganti sendiri saat waktunya habis.</p>
@@ -8837,13 +8839,13 @@ function vInstruksiMekanik() {
   const langkah = [
     'Tes terdiri dari <b>20 soal</b>. Setiap soal berisi <b>gambar</b>, pertanyaan, dan <b>empat pilihan jawaban</b> (a sampai d).',
     'Perhatikan gambar dengan teliti, lalu pilih <b>satu</b> jawaban yang paling tepat. Hanya ada satu jawaban yang benar.',
-    `Waktu pengerjaan <b>${durasiTes('mekanik', c)}</b>. Setelah memilih, layar pindah sendiri ke soal berikutnya. Tes berakhir sendiri saat waktu habis.`,
+    'Setelah memilih, layar pindah sendiri ke soal berikutnya. Tes berakhir sendiri saat waktu habis.',
     'Anda bisa kembali ke soal sebelumnya dan mengganti jawaban sebelum menekan <b>Selesai tes</b>. Di papan ketik, tekan <b>A</b> sampai <b>D</b> untuk memilih.'
   ];
   render(kepala() + `<main class="wrap">
     ${tKembali('Daftar tes', 'data-aksi="daftar-tes"')}
     <div class="tumpuk"><h1>Petunjuk tes ${NAMA_PESERTA('mekanik')}</h1></div>
-    ${P.state.batch.mode === 'Uji coba' ? notis('Durasi singkat (uji coba). Hasil ditandai "Uji coba".', 'peringatan') : ''}
+    ${P.state.batch.mode === 'Uji coba' ? notis('Ini uji coba. Hasil ditandai "Uji coba".', 'peringatan') : ''}
     <div class="instruksi">
       <section class="lembar tumpuk" style="gap:18px">
         <h2>Cara mengerjakan</h2>
