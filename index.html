@@ -850,6 +850,33 @@ body.pms-on { overflow: hidden; }
 body.pms-on > #app, body.pms-on > #layar-tes { visibility: hidden; }
 #pms-root { position: fixed; inset: 0; z-index: 900; background: #E4EBD8; }
 #pms-root iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Tes Kemampuan Dasar (TKD 3, 5, 6) ---------- */
+.tk-analogi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:4px 0 18px;font:700 24px/1.3 var(--font-isi);color:var(--tinta)}
+.tk-analogi .tk-pasang{display:inline-flex;align-items:center;gap:10px}
+.tk-analogi i{font-style:normal;color:var(--samar);font-weight:600}
+.tk-analogi .tk-sama{color:var(--biru)}
+.tk-analogi .tk-tanya{display:inline-block;min-width:48px;text-align:center;border-bottom:3px solid var(--biru);color:var(--biru)}
+.tk-contoh-lembar{padding:16px}
+.tk-contoh-lembar .ist-contoh{margin:0}
+.tk-contoh-lembar .ist-teks{text-align:center;font-size:16px;font-weight:600;line-height:1.5}
+.tk-contoh-lembar .ist-teks.tk-contoh-deret{font-size:18px;font-variant-numeric:tabular-nums;word-spacing:.2em}
+.tk-contoh-lembar .ist-ket{text-align:center}
+.tk-contoh-lembar .ist-opsi{align-self:stretch;justify-content:center;gap:6px}
+.tk-contoh-lembar .ist-pil{min-height:38px;padding:5px 12px 5px 6px;font-size:14.5px;gap:8px}.tk-contoh-lembar .ist-pil b{width:26px;height:26px;line-height:26px;font-size:12px}
+.tk-cerita{display:block;margin:0 0 16px;font-size:18px;line-height:1.6}
+.tk-isian{display:flex;gap:12px;flex-wrap:wrap}
+.tk-isian.dua .ist-input{max-width:200px;flex:1 1 140px}
+.tk-deret{margin-bottom:18px}
+.tk-bantu{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.tk-bantu .ist-petunjuk-kecil{margin:0}
+.tkd .mk-pilihan{gap:8px}
+.tkd .mk-pilihan .papi-opsi{padding:11px 16px 11px 14px;border-radius:14px}
+@media (max-width:640px){
+  .tk-analogi{font-size:19px;gap:8px 12px}
+  .tk-cerita{font-size:16px}
+  .tk-isian.dua .ist-input{max-width:none}
+}
 /* ================= Laporan A4 ================= */
 .lap-wadah{--skala:1;background:var(--isi-kuat,#D9DCE5);border-radius:20px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-x:auto}
 .hal{zoom:var(--skala);width:210mm;height:297mm;flex:none;position:relative;overflow:hidden;background:#fff;color:#1B2433;box-shadow:0 2px 16px rgba(0,0,0,.3);
@@ -2247,7 +2274,9 @@ var PAPI_MENIT = 30;
 var MSDT_MENIT = 30;
 // Mechanical Comprehension: 20 soal bergambar, satu batas waktu.
 var MEKANIK_MENIT = 30;
-var CFG_SINGKAT = { kraepelin: { jumlahLajur: 8, angkaPerLajur: 60, detikPerLajur: 15 }, pauli: { durasiMenit: 3, menitPerPeriode: 0.25 }, ist: { menit: [1, 1, 1, 1, 1, 1, 1, 1, 1], hafalMenit: 0.5 }, disc: { menit: 5 }, papi: { menit: 5 }, msdt: { menit: 5 }, mekanik: { menit: 5 } };
+// Tes Kemampuan Dasar: TKD 3 (40 soal), TKD 5 (20 soal), TKD 6 (30 soal), masing-masing satu batas waktu.
+var TKD_MENIT = { tkd3: 5, tkd5: 7, tkd6: 10 };
+var CFG_SINGKAT = { kraepelin: { jumlahLajur: 8, angkaPerLajur: 60, detikPerLajur: 15 }, pauli: { durasiMenit: 3, menitPerPeriode: 0.25 }, ist: { menit: [1, 1, 1, 1, 1, 1, 1, 1, 1], hafalMenit: 0.5 }, disc: { menit: 5 }, papi: { menit: 5 }, msdt: { menit: 5 }, mekanik: { menit: 5 }, tkd3: { menit: 2 }, tkd5: { menit: 3 }, tkd6: { menit: 4 } };
 var CFG_LATIHAN = { kraepelin: { jumlahLajur: 3, angkaPerLajur: 60, detikPerLajur: 10 }, pauli: { durasiMenit: 0.5, menitPerPeriode: 0.25 } };
 
 function cfgPenuh(p) {
@@ -2259,12 +2288,13 @@ function cfgPenuh(p) {
     disc: { menit: DISC_MENIT },
     papi: { menit: PAPI_MENIT },
     msdt: { menit: MSDT_MENIT },
-    mekanik: { menit: MEKANIK_MENIT }
+    mekanik: { menit: MEKANIK_MENIT },
+    tkd3: { menit: TKD_MENIT.tkd3 }, tkd5: { menit: TKD_MENIT.tkd5 }, tkd6: { menit: TKD_MENIT.tkd6 }
   };
 }
 function cfgMode(p, mode) {
   var src = mode === 'Uji coba' ? CFG_SINGKAT : cfgPenuh(p);
-  return { kraepelin: Object.assign({}, src.kraepelin), pauli: Object.assign({}, src.pauli), ist: { menit: src.ist.menit.slice(), hafalMenit: src.ist.hafalMenit }, disc: Object.assign({}, src.disc), papi: Object.assign({}, src.papi), msdt: Object.assign({}, src.msdt), mekanik: Object.assign({}, src.mekanik) };
+  return { kraepelin: Object.assign({}, src.kraepelin), pauli: Object.assign({}, src.pauli), ist: { menit: src.ist.menit.slice(), hafalMenit: src.ist.hafalMenit }, disc: Object.assign({}, src.disc), papi: Object.assign({}, src.papi), msdt: Object.assign({}, src.msdt), mekanik: Object.assign({}, src.mekanik), tkd3: Object.assign({}, src.tkd3), tkd5: Object.assign({}, src.tkd5), tkd6: Object.assign({}, src.tkd6) };
 }
 
 var LEVEL = ['Sangat Rendah', 'Rendah', 'Cukup', 'Tinggi', 'Sangat Tinggi'];
@@ -2345,6 +2375,34 @@ var TES = {
         definisi: 'Kemampuan memahami dan memperkirakan pengaruh gaya dan gerak pada alat, mesin, dan benda mekanis berdasarkan prinsip fisika sehari-hari.' }
     ]
   },
+  // Tes Kemampuan Dasar: masuk ranah Intelegensi, tetapi tidak ikut menentukan IQ (IQ hanya dari IST).
+  tkd3: {
+    nama: 'TKD 3',
+    fungsi: 'Analogi Verbal',
+    desk: 'Mencari kata yang hubungannya sama dengan pasangan kata di soal. Pilih satu dari empat jawaban.',
+    aspek: [
+      { key: 'av', nama: 'Kemampuan Analogi Verbal', ranah: 'Intelegensi', skor: 'jumlah jawaban benar (0–40)',
+        definisi: 'Kemampuan memahami makna kata, menangkap pola hubungan antara dua kata, lalu menerapkan hubungan yang sama secara logis untuk menemukan pasangan kata yang tepat.' }
+    ]
+  },
+  tkd5: {
+    nama: 'TKD 5',
+    fungsi: 'Aritmatika',
+    desk: 'Soal cerita hitungan sehari-hari. Ketik jawabannya berupa angka.',
+    aspek: [
+      { key: 'ar', nama: 'Kemampuan Aritmatika', ranah: 'Intelegensi', skor: 'jumlah jawaban benar (0–20)',
+        definisi: 'Kemampuan memahami persoalan hitungan dalam situasi sehari-hari dan menyelesaikannya dengan operasi hitung (tambah, kurang, kali, bagi, pecahan, dan perbandingan) secara cepat dan tepat.' }
+    ]
+  },
+  tkd6: {
+    nama: 'TKD 6',
+    fungsi: 'Analisa Matematis',
+    desk: 'Melengkapi deret angka dengan dua angka berikutnya sesuai aturannya.',
+    aspek: [
+      { key: 'am', nama: 'Kemampuan Analisa Matematis', ranah: 'Intelegensi', skor: 'jumlah soal benar (0–30)',
+        definisi: 'Kemampuan bernalar dengan angka: mengurai pola atau aturan yang menyusun suatu rangkaian bilangan, lalu memakainya untuk menemukan jawaban dengan cepat dan tepat.' }
+    ]
+  },
   msdt: {
     nama: 'MSDT',
     fungsi: 'Gaya Kepemimpinan',
@@ -2378,7 +2436,7 @@ var TES = {
     ].map(function (a) { a.skor = a.dari.map(function (k) { return k === '-K' ? 'K dibalik' : k; }).join(', '); a.satuan = 'rata-rata 0–9'; a.d = 1; return a; })
   }
 };
-var URUT_TES = ['kraepelin', 'pauli', 'ist', 'mekanik', 'disc', 'papi', 'msdt'];
+var URUT_TES = ['kraepelin', 'pauli', 'ist', 'tkd3', 'tkd5', 'tkd6', 'mekanik', 'disc', 'papi', 'msdt'];
 // MSDT (Teori Tiga Dimensi, W.J. Reddin): skala A–H = delapan gaya. to/ro: orientasi tugas/hubungan tinggi; efektif: dimensi E tinggi.
 var MSDT_GAYA = [
   { k: 'A', nama: 'Deserter', efektif: false, to: false, ro: false },
@@ -2448,7 +2506,10 @@ var NORMA_AWAL = [
 ].concat(TES.ist.aspek.map(function (a) {
   return { tes: 'ist', aspek: a.key, nama: a.nama, arah: 'naik', batas: [80, 90, 110, 120], ket: a.key === 'iq' ? 'IQ: di bawah 80, 80–89, 90–109, 110–119, 120 ke atas' : 'Rata-rata SW ' + a.dari.map(function (k) { return k.toUpperCase(); }).join(', ') + ': di bawah 80, 80–89, 90–109, 110–119, 120 ke atas' };
 })).concat([
-  { tes: 'mekanik', aspek: 'pm', nama: 'Penalaran Mekanis', arah: 'naik', batas: [4, 8, 12, 16], ket: 'Jawaban benar (0–20): 0–3, 4–7, 8–11, 12–15, 16–20' }
+  { tes: 'mekanik', aspek: 'pm', nama: 'Penalaran Mekanis', arah: 'naik', batas: [4, 8, 12, 16], ket: 'Jawaban benar (0–20): 0–3, 4–7, 8–11, 12–15, 16–20' },
+  { tes: 'tkd3', aspek: 'av', nama: 'Kemampuan Analogi Verbal', arah: 'naik', batas: [8, 16, 24, 32], ket: 'CONTOH — ganti dengan norma resmi. Jawaban benar (0–40): 0–7, 8–15, 16–23, 24–31, 32–40' },
+  { tes: 'tkd5', aspek: 'ar', nama: 'Kemampuan Aritmatika', arah: 'naik', batas: [4, 8, 12, 16], ket: 'CONTOH — ganti dengan norma resmi. Jawaban benar (0–20): 0–3, 4–7, 8–11, 12–15, 16–20' },
+  { tes: 'tkd6', aspek: 'am', nama: 'Kemampuan Analisa Matematis', arah: 'naik', batas: [6, 12, 18, 24], ket: 'CONTOH — ganti dengan norma resmi. Jawaban benar (0–30): 0–5, 6–11, 12–17, 18–23, 24–30' }
 ]).concat(TES.papi.aspek.map(function (a) {
   return { tes: 'papi', aspek: a.key, nama: a.nama, arah: 'naik', batas: [2, 4, 6, 8], ket: 'Rata-rata skor ' + a.skor + ' (0–9): di bawah 2, 2–3,9, 4–5,9, 6–7,9, 8 ke atas' };
 }));
@@ -2515,6 +2576,33 @@ var TEKS = {
       'Jumlah kerja meningkat jelas di bagian akhir. Daya tahan sangat baik.'
     ]
   },
+  tkd3: {
+    av: [
+      'Masih kesulitan menangkap hubungan makna antara dua kata. Membutuhkan penjelasan yang konkret dan contoh langsung untuk memahami instruksi atau informasi tertulis.',
+      'Mampu menangkap hubungan kata yang sederhana dan sering ditemui, tetapi kurang tepat bila hubungannya tidak langsung terlihat. Perlu waktu lebih untuk memahami informasi verbal yang rumit.',
+      'Mampu memahami hubungan makna antarkata yang umum, seperti fungsi, bagian, atau lawan kata, dan menerapkannya dengan cukup tepat dalam memahami informasi sehari-hari.',
+      'Mampu menangkap hubungan makna antarkata dengan baik, termasuk yang tidak langsung terlihat, dan menerapkannya secara logis. Mudah memahami instruksi dan informasi tertulis.',
+      'Sangat cepat dan tepat menangkap pola hubungan antarkata, termasuk hubungan yang abstrak. Mampu menalar informasi verbal secara tajam dan menarik kesimpulan yang tepat.'
+    ]
+  },
+  tkd5: {
+    ar: [
+      'Masih kesulitan memahami dan menyelesaikan persoalan hitungan sederhana. Untuk tugas yang melibatkan angka, membutuhkan bantuan alat dan pemeriksaan ulang.',
+      'Mampu menyelesaikan hitungan yang langsung dan sederhana, tetapi kurang tepat pada soal cerita yang membutuhkan beberapa langkah, pecahan, atau perbandingan.',
+      'Mampu menyelesaikan persoalan hitungan sehari-hari dengan cukup tepat. Pada soal yang membutuhkan beberapa langkah atau pecahan, masih memerlukan waktu lebih.',
+      'Mampu memahami soal cerita dan memilih operasi hitung yang tepat dengan baik, termasuk pecahan dan perbandingan, dengan kecepatan yang baik.',
+      'Sangat cepat dan tepat dalam menghitung. Mampu menguraikan soal cerita yang rumit menjadi langkah hitung yang benar dan menyelesaikannya tanpa banyak kesalahan.'
+    ]
+  },
+  tkd6: {
+    am: [
+      'Masih kesulitan menemukan pola atau aturan dalam rangkaian angka. Cenderung membutuhkan contoh dan arahan langkah demi langkah dalam menyelesaikan persoalan yang melibatkan angka.',
+      'Mampu menemukan pola angka yang sederhana dan berurutan, tetapi kesulitan bila aturannya bergantian atau gabungan beberapa operasi.',
+      'Mampu menemukan pola angka yang umum dan menerapkannya dengan cukup tepat. Pada pola yang bergantian atau bertingkat, masih memerlukan waktu lebih.',
+      'Mampu mengurai pola angka dengan baik, termasuk pola yang bergantian atau gabungan beberapa operasi, dan menyelesaikannya dengan cepat.',
+      'Sangat cepat dan tepat mengurai pola angka yang rumit, termasuk pola bertingkat dan pecahan. Mampu bernalar secara analitis dan sistematis dalam menyelesaikan masalah yang melibatkan angka.'
+    ]
+  },
   mekanik: {
     pm: [
       'Belum menunjukkan pemahaman prinsip mekanis dasar. Untuk pekerjaan yang melibatkan alat atau mesin, membutuhkan pelatihan intensif dan pendampingan.',
@@ -2572,6 +2660,7 @@ function durasiTesMs(tes, cfg) {
   if (tes === 'papi') return Math.round((+cfg.menit || PAPI_MENIT) * 60000);
   if (tes === 'msdt') return Math.round((+cfg.menit || MSDT_MENIT) * 60000);
   if (tes === 'mekanik') return Math.round((+cfg.menit || MEKANIK_MENIT) * 60000);
+  if (TKD_MENIT[tes]) return Math.round((+(cfg && cfg.menit) || TKD_MENIT[tes]) * 60000);
   return tes === 'kraepelin' ? cfg.jumlahLajur * cfg.detikPerLajur * 1000 : Math.round(cfg.durasiMenit * 60000);
 }
 function bulat(x, d) { if (d === undefined) d = 2; var p = Math.pow(10, d); return Math.round(x * p) / p; }
@@ -2656,7 +2745,7 @@ function hitungSkor(tes, seed, cfg, jawaban, batas, pembetulan) {
 
 // Penanda kecepatan yang tidak wajar (kemungkinan bantuan otomatis). Hanya tanda untuk psikolog, bukan keputusan.
 function tandaTidakWajar(tes, cfg, skor) {
-  if (tes === 'ist' || tes === 'disc' || tes === 'papi' || tes === 'msdt' || tes === 'mekanik') return '';
+  if (tes === 'ist' || tes === 'disc' || tes === 'papi' || tes === 'msdt' || tes === 'mekanik' || TKD_MENIT[tes]) return '';
   if (tes === 'kraepelin') {
     var maks = cfg.detikPerLajur * 3;
     return skor.lajur.some(function (x) { return x.t > maks; }) ? 'Kecepatan di atas 3 jawaban/detik pada sebagian lajur' : '';
@@ -2670,6 +2759,7 @@ function nilaiNorma(tes, skor, cfg, penuh) {
   if (tes === 'ist') { var o = {}; TES.ist.aspek.forEach(function (a) { o[a.key] = istNilaiAspek(skor, a); }); return o; }
   if (tes === 'disc' || tes === 'msdt') return {};
   if (tes === 'mekanik') return { pm: (skor && skor.benar != null) ? +skor.benar : NaN };
+  if (TKD_MENIT[tes]) { var ot = {}; ot[TES[tes].aspek[0].key] = (skor && skor.benar != null) ? +skor.benar : NaN; return ot; }
   if (tes === 'papi') { var op = {}; TES.papi.aspek.forEach(function (a) { op[a.key] = papiNilaiAspek(skor, a); }); return op; }
   if (tes === 'kraepelin') {
     var sk = penuh.kraepelin.jumlahLajur / (+cfg.jumlahLajur || penuh.kraepelin.jumlahLajur);
@@ -4114,6 +4204,15 @@ function buatServer(db) {
     adaMekanik();
     return { konten: mekanikKonten() };
   };
+  // Isi Tes Kemampuan Dasar 3, 5, 6 (soal dan pilihan; tanpa kunci), sama aturannya dengan Mechanical Comprehension.
+  function adaTKD() { if (typeof TKD_DATA === 'undefined') throw galat('Data Tes Kemampuan Dasar belum terpasang di server.'); }
+  A.tkdKonten = function (d) {
+    var x = sesiPeserta(d), tes = String(d.tes || ''), urutan = Array.isArray(x.t.urutan) && x.t.urutan.length ? x.t.urutan : x.m.tes;
+    if (TKD_TES.indexOf(tes) < 0 || urutan.indexOf(tes) < 0) throw galat('Tes ini tidak termasuk dalam kode tes Anda.');
+    if (x.t.status === 'Selesai') throw galat('Kode tes ini sudah selesai dipakai. Terima kasih.', 'TOKEN');
+    adaTKD();
+    return { konten: tkdKonten(tes) };
+  };
   // Isi MSDT (pernyataan, tanpa kunci skoring) hanya untuk peserta yang kodenya memuat MSDT.
   function adaMSDT() { if (typeof MSDT_DATA === 'undefined') throw galat('Data MSDT belum terpasang di server.'); }
   A.msdtKonten = function (d) {
@@ -4216,6 +4315,11 @@ function buatServer(db) {
       adaMekanik();
       snap = { seed: 1, jawaban: mekanikBersihkan(s.jawaban), mekanik: { q: Math.max(0, Math.min(MK_DATA.soal.length - 1, Math.floor(+(s.mekanik && s.mekanik.q) || 0))) },
         pelanggaran: lg.pel, log: lg.log, jedaTotal: Math.max(0, +s.jedaTotal || 0), berlalu: Math.max(0, +s.berlalu || 0) };
+    } else if (typeof TKD_MENIT !== 'undefined' && TKD_MENIT[tes]) {
+      adaTKD();
+      snap = { seed: 1, jawaban: tkdBersihkan(tes, s.jawaban), tkd: { q: Math.max(0, Math.min(TKD_DATA[tes].soal.length - 1, Math.floor(+(s.tkd && s.tkd.q) || 0))),
+          tanda: (s.tkd && Array.isArray(s.tkd.tanda) ? s.tkd.tanda : []).slice(0, 40).map(function (n) { return Math.floor(+n); }).filter(function (n, i, a) { return n >= 1 && n <= TKD_DATA[tes].soal.length && a.indexOf(n) === i; }) },
+        pelanggaran: lg.pel, log: lg.log, jedaTotal: Math.max(0, +s.jedaTotal || 0), berlalu: Math.max(0, +s.berlalu || 0) };
     } else if (tes === 'msdt') {
       adaMSDT();
       snap = { seed: 1, jawaban: msdtBersihkan(s.jawaban), msdt: { q: Math.max(0, Math.min(MSDT_DATA.soal.length - 1, Math.floor(+(s.msdt && s.msdt.q) || 0))) },
@@ -4270,6 +4374,12 @@ function buatServer(db) {
       dataHasil = { butir: sMk.butir }; delete sMk.butir;
       skor = sMk; skor.pembetulan = [];
       jw = { kompak: JSON.stringify(jMk) };
+    } else if (TKD_MENIT[tes]) {
+      adaTKD();
+      var jTk = tkdBersihkan(tes, h.jawaban), sTk = tkdSkor(tes, jTk);
+      dataHasil = { butir: sTk.butir }; delete sTk.butir;
+      skor = sTk; skor.pembetulan = [];
+      jw = { kompak: JSON.stringify(jTk) };
     } else if (tes === 'msdt') {
       adaMSDT();
       var jMsdt = msdtBersihkan(h.jawaban), sMsdt = msdtSkor(jMsdt);
@@ -4287,7 +4397,7 @@ function buatServer(db) {
     return db.kunciTulis(function () {
       var sudah = db.cari('Hasil', 'token', x.t.token);
       if (sudah.some(function (r) { return r.tes === tes; })) throw galat('Hasil tes ini sudah tersimpan sebelumnya.', 'DUPLIKAT');
-      var id = ({ kraepelin: 'KR-', ist: 'IS-', disc: 'DI-', papi: 'PK-', msdt: 'MS-', mekanik: 'MK-' }[tes] || 'PA-') + stempelWaktu(new Date()) + '-' + acakTeks(4, ALFABET_KODE);
+      var id = ({ kraepelin: 'KR-', ist: 'IS-', disc: 'DI-', papi: 'PK-', msdt: 'MS-', mekanik: 'MK-', tkd3: 'T3-', tkd5: 'T5-', tkd6: 'T6-' }[tes] || 'PA-') + stempelWaktu(new Date()) + '-' + acakTeks(4, ALFABET_KODE);
       db.tambah('Hasil', {
         id: id, token: x.t.token, batch: x.b.id, klien: x.b.klien, tes: tes, mode: x.b.mode, mulai: isoAtauKini(h.mulai), selesai: isoAtauKini(h.selesai),
         seed: seed, cfg: cfg, skor: ringkasSkor(skor), data: dataHasil, jawaban: jw.kompak,
@@ -5171,6 +5281,64 @@ function mekanikSkor(j) {
   return { benar: benar, lengkap: lengkap, nSoal: MK_DATA.soal.length, bagian: bagian, butir: butir };
 }
 
+// ==TKD== skoring Tes Kemampuan Dasar 3, 5, 6. TKD_DATA disediakan tkd-data.js (hanya Code.gs).
+// TKD 3 (Analogi Verbal): pilihan a–d. TKD 5 (Aritmatika): satu isian angka. TKD 6 (Analisa Matematis): dua isian angka (deret).
+var TKD_TES = ['tkd3', 'tkd5', 'tkd6'];
+// Isi untuk peserta: soal dan pilihan, tanpa kunci. Contoh di petunjuk ikut dengan jawabannya.
+function tkdKonten(tes) {
+  var D = TKD_DATA[tes];
+  return { jenis: D.jenis, soal: D.soal.map(function (s) { var o = { t: s.t }; if (s.opsi) o.opsi = s.opsi.slice(); return o; }), contoh: D.contoh };
+}
+// Membaca isian angka: bilangan bulat/desimal (koma atau titik), negatif, pecahan "a/b", campuran "a b/c", dan ½ ¼ ¾ ⅛.
+function tkdAngka(v) {
+  var s = String(v == null ? '' : v).trim().replace(/\s+/g, ' ');
+  if (!s) return NaN;
+  var u = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8' };
+  s = s.replace(/([0-9])\s*([½¼¾⅓⅔⅛])/g, function (m, a, b) { return a + ' ' + u[b]; }).replace(/[½¼¾⅓⅔⅛]/g, function (b) { return u[b]; });
+  s = s.replace(/^[−–]/, '-');
+  var m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/);
+  if (m) return (m[1] ? -1 : 1) * (+m[2] + (+m[4] ? +m[3] / +m[4] : NaN));
+  m = s.match(/^(-?\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if (m) { var b = +m[2].replace(',', '.'); return b ? +m[1].replace(',', '.') / b : NaN; }
+  s = s.replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN;
+}
+// Titik/koma diikuti tepat tiga angka bisa berarti ribuan ("13.500", "1,750") atau desimal ("3.333"): keduanya dicoba.
+function tkdTafsir(v) {
+  var s = String(v == null ? '' : v).trim(), x = tkdAngka(s), o = [x];
+  if (/^-?\d{1,3}([.,]\d{3})+$/.test(s)) o.push(+s.replace(/[.,]/g, ''));
+  return o.filter(function (y) { return isFinite(y); });
+}
+// Jawaban benar bila sama dengan kunci, atau selisihnya paling banyak 0,005 (pembulatan dua angka desimal, mis. 3,33 untuk 3⅓).
+function tkdCocok(v, kunci) { return tkdTafsir(v).some(function (x) { return Math.abs(x - kunci) <= 0.0051; }); }
+// Jawaban: tkd3 { nomor: 0–3 }; tkd5 { nomor: teks }; tkd6 { nomor: [teks, teks] }.
+function tkdBersihkan(tes, j) {
+  var o = {}, D = TKD_DATA[tes], N = D.soal.length, teks = function (x) { return String(x == null ? '' : x).slice(0, 24); };
+  if (!j || typeof j !== 'object') return o;
+  for (var n = 1; n <= N; n++) {
+    var v = j[n];
+    if (v === undefined || v === null || v === '') continue;
+    if (D.jenis === 'pilihan') { if (/^[0-3]$/.test(String(v))) o[n] = +v; }
+    else if (D.jenis === 'isian') { if (String(v).trim()) o[n] = teks(v).trim(); }
+    else if (Array.isArray(v)) { var a = teks(v[0]).trim(), b = teks(v[1]).trim(); if (a || b) o[n] = [a, b]; }
+  }
+  return o;
+}
+// Skor = jumlah soal benar (TKD 6: kedua angka harus benar). butir: '1' benar, '0' salah, '-' kosong.
+function tkdSkor(tes, j) {
+  var D = TKD_DATA[tes], butir = '', benar = 0, lengkap = 0;
+  D.soal.forEach(function (s, i) {
+    var v = j[i + 1], k = D.kunci[i], isi, ok;
+    if (D.jenis === 'pilihan') { isi = v === 0 || v === 1 || v === 2 || v === 3; ok = isi && v === k; }
+    else if (D.jenis === 'isian') { isi = v != null && String(v).trim() !== ''; ok = isi && tkdCocok(v, k); }
+    else { isi = Array.isArray(v) && (String(v[0]).trim() !== '' || String(v[1]).trim() !== ''); ok = isi && tkdCocok(v[0], k[0]) && tkdCocok(v[1], k[1]); }
+    if (isi) lengkap++;
+    if (ok) benar++;
+    butir += ok ? '1' : isi ? '0' : '-';
+  });
+  return { benar: benar, lengkap: lengkap, nSoal: D.soal.length, butir: butir };
+}
+
 const IST_UKURAN = {"117":[564,443],"118":[564,443],"119":[564,443],"120":[564,443],"121":[564,443],"122":[564,443],"123":[564,443],"124":[564,443],"125":[564,443],"126":[564,443],"127":[564,443],"128":[564,443],"129":[564,443],"130":[564,443],"131":[564,443],"132":[564,443],"133":[564,443],"134":[564,443],"135":[564,443],"136":[564,443],"137":[299,335],"138":[319,335],"139":[314,335],"140":[323,322],"141":[337,335],"142":[301,329],"143":[320,329],"144":[311,317],"145":[322,317],"146":[337,327],"147":[305,322],"148":[321,319],"149":[316,313],"150":[323,305],"151":[338,309],"152":[304,329],"153":[321,326],"154":[316,316],"155":[323,314],"156":[331,331],"demo-fa-1":[623,470],"demo-fa-2":[590,454],"demo-fa-3":[592,443],"demo-fa-4":[573,447],"demo-fa-p-a":[370,363],"demo-fa-p-b":[505,363],"demo-fa-p-c":[321,363],"demo-fa-p-d":[457,363],"demo-fa-p-e":[471,363],"demo-wu-1":[340,324],"demo-wu-2":[336,327],"demo-wu-3":[320,319],"demo-wu-4":[324,306],"demo-wu-5":[329,313],"demo-wu-p-a":[335,362],"demo-wu-p-b":[334,340],"demo-wu-p-c":[320,329],"demo-wu-p-d":[324,319],"demo-wu-p-e":[330,314],"fa-contoh-pilihan":[1968,392],"fa-contoh-soal":[1996,468],"fa-p1-a":[468,347],"fa-p1-b":[328,347],"fa-p1-c":[386,347],"fa-p1-d":[410,347],"fa-p1-e":[461,347],"fa-p2-a":[415,335],"fa-p2-b":[436,335],"fa-p2-c":[367,335],"fa-p2-d":[285,335],"fa-p2-e":[532,335],"wu-contoh":[2104,878],"wu-p-a":[301,317],"wu-p-b":[322,326],"wu-p-c":[318,322],"wu-p-d":[326,317],"wu-p-e":[335,320]};
 'use strict';
 /* =================================================================
@@ -5200,7 +5368,7 @@ const jenisModulUI = m => (m && m.jenis === 'asesmen' ? 'asesmen' : 'psikotes');
 const NAMA_TES = t => (t === 'asesmen' ? 'Assessment Center' : TES[t] ? TES[t].nama : t);
 // Nama tes untuk peserta: fungsi tesnya (misalnya "Intelegensi"), bukan nama alat tes.
 // Tes yang durasi dan sisa waktunya tidak ditampilkan ke peserta (kecuali hitung mundur hafalan IST).
-const DURASI_TERSEMBUNYI = ['ist', 'mekanik', 'kraepelin', 'pauli'];
+const DURASI_TERSEMBUNYI = ['ist', 'mekanik', 'kraepelin', 'pauli', 'tkd3', 'tkd5', 'tkd6'];
 const NAMA_PESERTA = t => (t === 'asesmen' ? 'Simulasi Manajerial' : (TES[t] && TES[t].fungsi) || 'Psikotes');
 // Memuat isi tes dari server sekali saja. Panggilan yang datang bersamaan (pramuat dan tombol mulai) menunggu permintaan yang sama.
 // diam: gagal tanpa pesan (dipakai saat pramuat).
@@ -5823,6 +5991,7 @@ function kartuTes(tes, i, berikut) {
   const waktu = ['Total waktu', durasiTes(tes, c)], pilihan = ['Jenis soal', 'Pilihan'];
   const fakta = tes === 'ist' ? [['Soal', istJumlahSoal()]]
     : tes === 'disc' ? [['Soal', 24], pilihan, waktu] : tes === 'papi' ? [['Soal', 90], pilihan, waktu] : tes === 'msdt' ? [['Soal', 64], pilihan, waktu] : tes === 'mekanik' ? [['Soal', 20], pilihan]
+    : adalahTKD(tes) ? [['Soal', TK_JUMLAH[tes]], ['Jenis soal', tes === 'tkd3' ? 'Pilihan' : 'Isian angka']]
     : DURASI_TERSEMBUNYI.includes(tes) ? [['Jenis soal', 'Penjumlahan angka']] : [waktu];
   return `<article class="lembar kartu${giliran ? ' giliran' : ''}">
     <div class="kartu-kepala"><h2><span class="no-tes">${i + 1}</span>Tes ${NAMA_PESERTA(tes)}</h2>${sudah ? '<span class="chip ok">Selesai</span>' : jalan ? '<span class="chip draf">Sedang berjalan</span>' : giliran ? '<span class="chip biru">Berikutnya</span>' : '<span class="chip">Menunggu</span>'}</div>
@@ -5899,6 +6068,7 @@ function vInstruksi(tes) {
   if (tes === 'papi') return vInstruksiPAPI();
   if (tes === 'msdt') return vInstruksiMSDT();
   if (tes === 'mekanik') return vInstruksiMekanik();
+  if (adalahTKD(tes)) return vInstruksiTKD(tes);
   const c = P.state.cfg[tes], K = tes === 'kraepelin';
   const langkah = K ? [
     'Layar menampilkan satu lajur angka. Kerjakan <b>dari bawah ke atas</b>.',
@@ -7359,6 +7529,7 @@ async function mulaiTes(tes, jenis, lanjut) {
     if (tes === 'papi') { T.jawaban = Array.isArray(s.jawaban) || !s.jawaban ? {} : s.jawaban; T.papi = Object.assign({ q: 0 }, s.papi || {}); }
     if (tes === 'msdt') { T.jawaban = Array.isArray(s.jawaban) || !s.jawaban ? {} : s.jawaban; T.msdt = Object.assign({ q: 0 }, s.msdt || {}); }
     if (tes === 'mekanik') { T.jawaban = Array.isArray(s.jawaban) || !s.jawaban ? {} : s.jawaban; T.mekanik = Object.assign({ q: 0 }, s.mekanik || {}); }
+    if (adalahTKD(tes)) { T.jawaban = Array.isArray(s.jawaban) || !s.jawaban ? {} : s.jawaban; T.tkd = Object.assign({ q: 0 }, s.tkd || {}); }
   } else {
     const cfg = Object.assign({}, jenis === 'latihan' ? CFG_LATIHAN[tes] : st.cfg[tes]);
     T = { tes, jenis, kode: P.kode, sesi: P.sesi, cfg, seed: seedBaru(), mulai: now + 3000, jawaban: [], pembetulan: [], batas: [], aktif: 0, dihapus: {},
@@ -7368,6 +7539,7 @@ async function mulaiTes(tes, jenis, lanjut) {
     if (tes === 'papi') { T.mulai = now; T.jawaban = {}; T.papi = { q: 0 }; }
     if (tes === 'msdt') { T.mulai = now; T.jawaban = {}; T.msdt = { q: 0 }; }
     if (tes === 'mekanik') { T.mulai = now; T.jawaban = {}; T.mekanik = { q: 0 }; }
+    if (adalahTKD(tes)) { T.mulai = now; T.jawaban = {}; T.tkd = { q: 0 }; }
   }
   T.proktor = proktor; T.berhenti = false; T.hitung = null;
   T.batasPeringatan = st.batch.batasPeringatan;
@@ -7378,10 +7550,11 @@ async function mulaiTes(tes, jenis, lanjut) {
   else if (T.tes === 'papi') T.konten = PAPI.konten;
   else if (T.tes === 'msdt') T.konten = MSDT.konten;
   else if (T.tes === 'mekanik') T.konten = MEKANIK.konten;
+  else if (adalahTKD(T.tes)) T.konten = TKD[T.tes].konten;
   else if (T.tes === 'kraepelin') T.lembar = lembarKraepelin(T.seed, T.cfg.jumlahLajur, T.cfg.angkaPerLajur);
   else T.get = deretPauli(T.seed);
   T.fsWajib = await masukLayarPenuh();
-  if (T.tes === 'ist') bangunLayarIST(); else if (T.tes === 'disc') bangunLayarDISC(); else if (T.tes === 'papi') bangunLayarPAPI(); else if (T.tes === 'msdt') bangunLayarMSDT(); else if (T.tes === 'mekanik') bangunLayarMekanik(); else { bangunLayarTes(); gambarStrip(); }
+  if (T.tes === 'ist') bangunLayarIST(); else if (T.tes === 'disc') bangunLayarDISC(); else if (T.tes === 'papi') bangunLayarPAPI(); else if (T.tes === 'msdt') bangunLayarMSDT(); else if (T.tes === 'mekanik') bangunLayarMekanik(); else if (adalahTKD(T.tes)) bangunLayarTKD(); else { bangunLayarTes(); gambarStrip(); }
   mintaWakeLock();
   if (proktor) {
     Kamera.tampil(st.batch.kamera);
@@ -7427,8 +7600,8 @@ function perbaruiPeringatan() {
   T.el.peringatan.textContent = n ? `⚠ ${Math.min(n, T.batasPeringatan)}/${T.batasPeringatan}` : '';
 }
 function tutupLayarTes() {
-  const L = $('#layar-tes'); L.hidden = true; L.innerHTML = ''; L.classList.remove('dijeda', 'ist', 'disc', 'papi', 'msdt', 'mekanik');
-  document.documentElement.classList.remove('tes-aktif', 'tes-ist', 'tes-disc', 'tes-papi', 'tes-msdt', 'tes-mekanik');
+  const L = $('#layar-tes'); L.hidden = true; L.innerHTML = ''; L.classList.remove('dijeda', 'ist', 'disc', 'papi', 'msdt', 'mekanik', 'tkd', 'tkd3', 'tkd5', 'tkd6');
+  document.documentElement.classList.remove('tes-aktif', 'tes-ist', 'tes-disc', 'tes-papi', 'tes-msdt', 'tes-mekanik', 'tes-tkd');
   Kamera.tampil(false);
 }
 function gambarStrip() {
@@ -7478,6 +7651,7 @@ function tick() {
   if (T.tes === 'papi') return tickPAPI();
   if (T.tes === 'msdt') return tickMSDT();
   if (T.tes === 'mekanik') return tickMekanik();
+  if (adalahTKD(T.tes)) return tickTKD();
   const el = berlalu(T, Date.now());
   if (el < 0) {
     const s = Math.min(3, Math.ceil(-el / 1000));
@@ -7522,7 +7696,7 @@ function bunyi(f, dur) {
   } catch (e) { /* suara opsional */ }
 }
 function tekan(k) {
-  if (!T || T.berhenti || T.jedaSejak || T.tes === 'ist' || T.tes === 'disc' || T.tes === 'papi' || T.tes === 'msdt' || T.tes === 'mekanik' || berlalu(T, Date.now()) < 0) return;
+  if (!T || T.berhenti || T.jedaSejak || T.tes === 'ist' || T.tes === 'disc' || T.tes === 'papi' || T.tes === 'msdt' || T.tes === 'mekanik' || adalahTKD(T.tes) || berlalu(T, Date.now()) < 0) return;
   if (k === 'koreksi') { koreksi(); return; }
   const d = +k; if (!(d >= 0 && d <= 9)) return;
   if (T.tes === 'kraepelin') {
@@ -7557,7 +7731,7 @@ const AUTOSAVE_MS = 30000;
 let autosaveTerakhir = 0, autosaveSibuk = false;
 function cuplikanT() {
   const now = Date.now();
-  return { tes: T.tes, jenis: T.jenis, kode: T.kode, sesi: T.sesi, cfg: T.cfg, seed: T.seed, jawaban: T.jawaban, pembetulan: T.pembetulan, batas: T.batas, aktif: T.aktif, ist: T.ist, disc: T.disc, papi: T.papi, msdt: T.msdt, mekanik: T.mekanik,
+  return { tes: T.tes, jenis: T.jenis, kode: T.kode, sesi: T.sesi, cfg: T.cfg, seed: T.seed, jawaban: T.jawaban, pembetulan: T.pembetulan, batas: T.batas, aktif: T.aktif, ist: T.ist, disc: T.disc, papi: T.papi, msdt: T.msdt, mekanik: T.mekanik, tkd: T.tkd,
     pelanggaran: T.pelanggaran, log: T.log, jedaTotal: T.jedaTotal + (T.jedaSejak ? now - T.jedaSejak : 0), berlalu: Math.max(0, berlalu(T, now)), tersimpan: now };
 }
 function simpanProgres(paksa) {
@@ -9020,6 +9194,318 @@ function halMekanik(H, L, h, no) {
     ${butir ? `<div class="blok-alir"><h3 class="sub-judul">Jawaban per nomor</h3>
       <div class="mk-grid">${butir.split('').map((v, i) => `<div class="${v === '1' ? 'b' : v === '0' ? 's' : 'k'}"><small>${i + 1}</small><b>${v === '1' ? '✓' : v === '0' ? '✗' : '–'}</b></div>`).join('')}</div>
       <p class="mk-ket">✓ benar, ✗ salah, – tidak dijawab. Kunci dan isi soal tidak dicetak di laporan.</p></div>` : ''}
+    ${catatanTes(h)}` });
+}
+
+/* ================= Tes Kemampuan Dasar (TKD 3, 5, 6) =================
+   TKD 3 Analogi Verbal: pilihan a–d. TKD 5 Aritmatika: satu isian angka. TKD 6 Analisa Matematis: deret, dua isian angka.
+   Soal diambil dari server saat tes dimulai; kunci jawaban hanya ada di server (tidak ada di GitHub).
+   Waktu berjalan tetapi tidak ditampilkan ke peserta. */
+const TKD = { tkd3: { konten: null }, tkd5: { konten: null }, tkd6: { konten: null } };
+const TKD_TES_APP = ['tkd3', 'tkd5', 'tkd6'];
+// Jumlah soal tiap tes (bukan rahasia; isi soal dan contohnya tetap dari server).
+const TK_JUMLAH = { tkd3: 40, tkd5: 20, tkd6: 30 };
+const adalahTKD = t => TKD_TES_APP.includes(t);
+function muatTKD(tes, el, diam) {
+  const w = TKD[tes];
+  return muatIsiTes(w, async () => { w.konten = (await apiP('tkdKonten', { tes })).konten; }, tes, el, diam);
+}
+const tkJenis = () => T.konten.jenis;
+const tkN = () => T.konten.soal.length;
+const tkAda = x => x != null && String(x).trim() !== '';
+// Terjawab: TKD 3 satu pilihan; TKD 5 isian tidak kosong; TKD 6 kedua isian terisi.
+function tkIsi(v, jenis) {
+  jenis = jenis || tkJenis();
+  if (jenis === 'pilihan') return v === 0 || v === 1 || v === 2 || v === 3;
+  if (jenis === 'isian') return tkAda(v);
+  return Array.isArray(v) && tkAda(v[0]) && tkAda(v[1]);
+}
+const tkSebagian = v => Array.isArray(v) && (tkAda(v[0]) || tkAda(v[1])) && !(tkAda(v[0]) && tkAda(v[1]));
+const tkTerjawab = () => Object.keys(T.jawaban).filter(n => tkIsi(T.jawaban[n])).length;
+// Isian hanya menerima angka dan tanda yang dibutuhkan (koma, titik, garis miring, minus, spasi, pecahan ½ ¼ ¾).
+const tkBersih = v => String(v || '').replace(/−|–/g, '-').replace(/[^0-9.,\/\- ½¼¾⅓⅔⅛]/g, '').slice(0, 16);
+function tkOpsi(teks, i, pilih, n) {
+  const isi = `<span class="papi-huruf">${'abcd'[i]}</span><span class="papi-teks">${esc(teks)}</span><span class="papi-centang" aria-hidden="true">${ik('cek')}</span>`;
+  return n
+    ? `<button type="button" class="papi-opsi${pilih === i ? ' pilih' : ''}" data-aksi="tk-pilih" data-n="${n}" data-i="${i}" aria-pressed="${pilih === i}">${isi}</button>`
+    : `<div class="papi-opsi${pilih === i ? ' pilih' : ''}" aria-hidden="true">${isi}</div>`;
+}
+// Soal analogi "A : B = C : ?" ditampilkan sebagai dua pasang kata.
+function tkAnalogi(t) {
+  const [kiri, kanan] = String(t).split('=').map(x => x.split(':').map(y => y.trim()));
+  const pasang = (p, akhir) => `<span class="tk-pasang"><span>${esc(p[0])}</span><i>:</i><span${akhir && p[1] === '?' ? ' class="tk-tanya"' : ''}>${esc(p[1])}</span></span>`;
+  return kanan ? `<p class="tk-analogi">${pasang(kiri)}<i class="tk-sama">=</i>${pasang(kanan, true)}</p>` : `<p class="mk-teks">${esc(t)}</p>`;
+}
+const tkDeret = t => `<p class="ist-teks deret tk-deret">${String(t).split(/\s+/).map(x => `<span>${esc(x)}</span>`).join('')}<span class="titik">…</span><span class="titik">…</span></p>`;
+
+/* ---------- Petunjuk ---------- */
+const TK_PETUNJUK = {
+  tkd3: {
+    langkah: n => [
+      `Tes terdiri dari <b>${n} soal</b>. Setiap soal berisi dua pasang kata. Pasangan pertama lengkap, pasangan kedua kurang satu kata.`,
+      'Cari hubungan antara dua kata pada pasangan pertama. Lalu pilih <b>satu</b> kata dari empat pilihan (a sampai d) yang membuat pasangan kedua punya hubungan yang sama.',
+      'Setelah memilih, layar pindah sendiri ke soal berikutnya. Tes berakhir sendiri saat waktu habis.',
+      'Anda bisa kembali ke soal sebelumnya dan mengganti jawaban sebelum menekan <b>Selesai tes</b>. Tekan <b>Tandai</b> pada soal yang ingin dilihat lagi. Di papan ketik, tekan <b>A</b> sampai <b>D</b> untuk memilih.'
+    ]
+  },
+  tkd5: {
+    langkah: n => [
+      `Tes terdiri dari <b>${n} soal</b> hitungan dalam bentuk soal cerita.`,
+      'Hitung jawabannya, lalu <b>ketik angkanya saja</b> di kotak jawaban, tanpa satuan seperti "orang", "km", atau "Rp".',
+      'Bila hasilnya tidak bulat, tulis dengan koma, misalnya <b>4,5</b>. Bila angka di belakang koma tidak habis, cukup dua angka, misalnya <b>3,33</b>.',
+      'Tekan <b>Enter</b> atau <b>Berikutnya</b> untuk ke soal berikutnya. Tekan <b>Tandai</b> pada soal yang ingin dilihat lagi. Anda bisa kembali dan mengganti jawaban sebelum menekan <b>Selesai tes</b>. Tes berakhir sendiri saat waktu habis.'
+    ]
+  },
+  tkd6: {
+    langkah: n => [
+      `Tes terdiri dari <b>${n} soal</b>. Setiap soal berisi deret angka yang disusun menurut aturan tertentu.`,
+      'Temukan aturannya, lalu ketik <b>dua angka berikutnya</b> di dua kotak jawaban. Soal dihitung benar bila <b>kedua angka</b> benar.',
+      'Bila jawabannya tidak bulat, tulis dengan koma, misalnya <b>0,25</b>, atau pecahan seperti <b>1/4</b>. Untuk angka di bawah nol, ketik tanda minus, misalnya <b>-3</b>.',
+      'Tekan <b>Enter</b> untuk pindah ke kotak berikutnya. Tekan <b>Tandai</b> pada soal yang ingin dilihat lagi. Anda bisa kembali dan mengganti jawaban sebelum menekan <b>Selesai tes</b>. Tes berakhir sendiri saat waktu habis.'
+    ]
+  }
+};
+// Contoh di petunjuk memakai gaya kotak biru yang sama dengan petunjuk subtes IST.
+function tkContoh(k, c) {
+  const jawab = k.jenis === 'pilihan' ? `<div class="ist-opsi">${c.opsi.map((o, i) => `<span class="ist-pil${i === c.j ? ' pilih' : ''}"><b>${'abcd'[i]}</b>${esc(o)}</span>`).join('')}</div>`
+    : `<p class="ist-jawab">Jawaban: ${(Array.isArray(c.j) ? c.j : [c.j]).map(v => `<b>${esc(v)}</b>`).join(' dan ')}</p>`;
+  return `<div class="ist-butir contoh"><p class="ist-teks${k.jenis === 'deret' ? ' tk-contoh-deret' : ''}">${esc(c.t)}</p>${jawab}<p class="ist-ket">${esc(c.ket)}</p></div>`;
+}
+// Contoh di halaman petunjuk ikut isi tes dari server. Bila belum termuat, diisi begitu selesai dimuat.
+const tkContohHtml = (tes, k) => `<div class="ist-contoh"><h3>Contoh</h3>${k ? (k.contoh || []).map(c => tkContoh(k, c)).join('') : '<div class="ist-butir contoh"><p class="ist-ket">Memuat contoh soal…</p></div>'}</div>`;
+function vInstruksiTKD(tes) {
+  const k = TKD[tes].konten, P0 = TK_PETUNJUK[tes];
+  if (!k) muatTKD(tes, null, true).then(ok => { const w = $(`#tk-contoh-wadah[data-tes="${tes}"]`); if (w) w.innerHTML = ok ? tkContohHtml(tes, TKD[tes].konten) : '<div class="ist-contoh"><h3>Contoh</h3><div class="ist-butir contoh"><p class="ist-ket">Contoh soal belum bisa dimuat. Periksa koneksi, lalu buka lagi halaman ini.</p></div></div>'; });
+  render(kepala() + `<main class="wrap">
+    ${tKembali('Daftar tes', 'data-aksi="daftar-tes"')}
+    <div class="tumpuk"><h1>Petunjuk tes ${NAMA_PESERTA(tes)}</h1></div>
+    ${P.state.batch.mode === 'Uji coba' ? notis('Ini uji coba. Hasil ditandai "Uji coba".', 'peringatan') : ''}
+    <div class="instruksi">
+      <section class="lembar tumpuk" style="gap:18px">
+        <h2>Cara mengerjakan</h2>
+        <ol class="langkah">${P0.langkah(TK_JUMLAH[tes]).map(l => `<li><span>${l}</span></li>`).join('')}</ol>
+        <h3>Pengawasan</h3>
+        ${aturanPengawasan(P.state.batch)}
+      </section>
+      <aside class="sisi">
+        <section class="lembar tk-contoh-lembar" id="tk-contoh-wadah" data-tes="${tes}">${tkContohHtml(tes, k)}</section>
+        <div class="aksi" style="flex-direction:column;align-items:stretch"><button class="tombol utama" data-aksi="tanya-mulai">Mulai tes</button></div>
+        ${panelKonfirmasi(tes)}
+      </aside>
+    </div>
+  </main>`);
+}
+
+/* ---------- Layar kerja ---------- */
+function bangunLayarTKD() {
+  const L = $('#layar-tes'), label = P.state.batch.mode === 'Uji coba' ? 'Uji coba' : '';
+  L.innerHTML = `<div class="tes-kepala">
+      <div class="tes-judul">${NAMA_PESERTA(T.tes)}${label ? `<span class="chip biru">${label}</span>` : ''}<span class="ist-sub" id="tk-sub"></span></div>
+      <div class="tes-kanan"><span class="tes-peringatan" id="t-peringatan"></span><span class="tes-posisi ist-waktu" id="t-posisi"></span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="t-total"></i></div>
+    <div class="bar bagian" aria-hidden="true" style="display:none"><i id="t-bagian"></i></div>
+    <div class="ist-badan" id="ist-badan"><div class="ist-kerja"><section class="ist-soal" id="tk-soal" aria-live="polite"></section>${tkPanel()}</div></div>
+    <div class="aba" id="t-aba" hidden></div>
+    <div class="jeda-layar" id="t-jeda" hidden></div>`;
+  L.hidden = false; L.classList.add('ist', 'papi', 'tkd', T.tes);
+  document.documentElement.classList.add('tes-aktif', 'tes-ist', 'tes-tkd');
+  T.el = { total: $('#t-total'), bagian: $('#t-bagian'), posisi: $('#t-posisi'), peringatan: $('#t-peringatan') };
+  perbaruiPeringatan(); tkTampil();
+}
+function tkPanel() {
+  const N = tkN(), buka = window.innerWidth > 860;
+  return `<aside class="ist-panel papi-panel" aria-label="Nomor soal">
+    <details class="papi-nav"${buka ? ' open' : ''}><summary><b>Soal 1–${N}</b><span id="tk-terisi"></span></summary>
+      <div class="ist-nomor" id="tk-nomor">${Array.from({ length: N }, (_, q) => `<button type="button" data-aksi="tk-nomor" data-q="${q}">${q + 1}</button>`).join('')}</div>
+      <div class="ist-legenda-nav"><span><i class="isi"></i>Terjawab</span><span><i></i>Belum</span><span><i class="tanda"></i>Ditandai</span></div>
+    </details>
+    <button type="button" class="tombol sekunder lebar" data-aksi="tk-selesai">Selesai tes</button>
+    <div class="ist-tanya" id="tk-tanya" hidden><p id="tk-tanya-teks"></p><div class="aksi"><button type="button" class="tombol sekunder" data-aksi="tk-selesai-batal">Kembali</button><button type="button" class="tombol utama" data-aksi="tk-selesai-ya">Ya, selesai</button></div></div>
+  </aside>`;
+}
+function tkPerbaruiPanel() {
+  const q = T.tkd.q || 0, N = tkN();
+  document.querySelectorAll('#tk-nomor button').forEach(b => {
+    const i = +b.dataset.q, v = T.jawaban[i + 1], isi = tkIsi(v), tanda = tkDitandai(i + 1);
+    b.className = [isi ? 'isi' : '', tanda ? 'tanda' : '', i === q ? 'kini' : ''].filter(Boolean).join(' ');
+    b.setAttribute('aria-label', `Soal ${i + 1}, ${isi ? 'terjawab' : tkSebagian(v) ? 'baru satu angka' : 'belum dijawab'}${tanda ? ', ditandai' : ''}`);
+    b.setAttribute('aria-current', i === q ? 'true' : 'false');
+  });
+  const t = $('#tk-terisi'); if (t) t.textContent = `${tkTerjawab()} dari ${N} terjawab`;
+}
+function tkIsiSoal(s, q) {
+  const n = q + 1, v = T.jawaban[n], jenis = tkJenis();
+  if (jenis === 'pilihan') return `${tkAnalogi(s.t)}
+    <div class="papi-pilihan mk-pilihan" role="group" aria-label="Pilihan jawaban soal ${n}">${s.opsi.map((t, i) => tkOpsi(t, i, v, n)).join('')}</div>`;
+  const atr = `inputmode="decimal" maxlength="16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"`;
+  if (jenis === 'isian') return `<label class="mk-teks tk-cerita" for="tk-in-0">${esc(s.t)}</label>
+    <div class="tk-isian"><input id="tk-in-0" class="ist-input" data-tk-n="${n}" data-tk-i="0" value="${esc(v == null ? '' : v)}" placeholder="Ketik angka" ${atr} enterkeyhint="next"></div>
+    <p class="ist-petunjuk-kecil">Angkanya saja. Tekan Enter untuk ke soal berikutnya.</p>`;
+  const a = Array.isArray(v) ? v : ['', ''];
+  return `${tkDeret(s.t)}
+    <div class="tk-isian dua" role="group" aria-label="Dua angka berikutnya untuk soal ${n}">
+      <input id="tk-in-0" class="ist-input" data-tk-n="${n}" data-tk-i="0" value="${esc(a[0] || '')}" placeholder="Angka ke-1" aria-label="Angka berikutnya pertama" ${atr} enterkeyhint="next">
+      <input id="tk-in-1" class="ist-input" data-tk-n="${n}" data-tk-i="1" value="${esc(a[1] || '')}" placeholder="Angka ke-2" aria-label="Angka berikutnya kedua" ${atr} enterkeyhint="next">
+    </div>
+    <div class="tk-bantu"><button type="button" class="tombol sekunder kecil" data-aksi="tk-minus" aria-label="Tambah atau hapus tanda minus pada kotak yang aktif">± minus</button><span class="ist-petunjuk-kecil">Tekan Enter untuk pindah kotak.</span></div>`;
+}
+function tkTampil(fokus) {
+  const w = $('#tk-soal'); if (!w) return;
+  const N = tkN(), q = Math.max(0, Math.min(N - 1, T.tkd.q || 0)), s = T.konten.soal[q], akhir = q === N - 1;
+  T.tkd.q = q;
+  $('#tk-sub').textContent = `Soal ${q + 1} dari ${N}`;
+  w.innerHTML = `<div class="ist-kartu papi-kartu-tes">
+    <div class="ist-kartu-kepala"><span class="ist-no-besar">Soal ${q + 1}</span><span class="ist-pos">${q + 1} dari ${N}</span>${tkTombolTanda(q + 1)}</div>
+    <div class="ist-kartu-isi">${tkIsiSoal(s, q)}</div>
+    <div class="ist-kartu-kaki">
+      <button type="button" class="tombol sekunder" data-aksi="tk-prev" ${q === 0 ? 'disabled' : ''}>${ik('kiri')}Sebelumnya</button>
+      <button type="button" class="tombol ${akhir ? 'sekunder' : 'utama'}" data-aksi="${akhir ? 'tk-selesai' : 'tk-next'}">${akhir ? 'Selesai tes' : 'Berikutnya'}${akhir ? '' : ik('kanan')}</button>
+    </div></div>`;
+  tkPerbaruiPanel();
+  $('#ist-badan').scrollTop = 0;
+  // Kotak jawaban langsung aktif di layar besar; di ponsel tidak, agar papan ketik tidak menutupi soal.
+  const inp = $('#tk-in-0');
+  if (inp && (fokus || window.matchMedia('(pointer:fine)').matches)) { try { inp.focus({ preventScroll: true }); } catch (e) { /* abaikan */ } }
+}
+// Tandai: penanda pribadi peserta untuk soal yang ingin dilihat lagi. Tidak memengaruhi skor.
+const tkDitandai = n => (T.tkd.tanda || []).includes(n);
+const tkTombolTanda = n => { const on = tkDitandai(n); return `<button type="button" class="ist-tandai${on ? ' aktif' : ''}" data-aksi="tk-tanda" aria-pressed="${on}">${ik('bendera')}${on ? 'Ditandai' : 'Tandai'}</button>`; };
+function tkTanda() {
+  if (!tkBolehJawab()) return;
+  const n = (T.tkd.q || 0) + 1, t = T.tkd.tanda || (T.tkd.tanda = []), i = t.indexOf(n);
+  if (i >= 0) t.splice(i, 1); else t.push(n);
+  const b = $('#tk-soal .ist-tandai'), on = i < 0;
+  if (b) { b.classList.toggle('aktif', on); b.setAttribute('aria-pressed', on); b.innerHTML = ik('bendera') + (on ? 'Ditandai' : 'Tandai'); }
+  tkPerbaruiPanel(); simpanProgres();
+}
+function tkBolehJawab() { return T && !T.berhenti && adalahTKD(T.tes) && !T.jedaSejak; }
+// TKD 3: memilih lalu pindah sendiri ke soal berikutnya. Soal terakhir: tanyakan apakah selesai.
+function tkPilih(el) {
+  if (!tkBolehJawab() || tkJenis() !== 'pilihan') return;
+  const n = +el.dataset.n, i = +el.dataset.i;
+  T.jawaban[n] = i;
+  document.querySelectorAll('#tk-soal .papi-opsi').forEach(b => { const on = +b.dataset.i === i; b.classList.toggle('pilih', on); b.setAttribute('aria-pressed', on); });
+  tkPerbaruiPanel(); simpanProgres();
+  clearTimeout(T.tkMaju);
+  if (n < tkN()) T.tkMaju = setTimeout(() => { if (tkBolehJawab() && T.tkd.q === n - 1) tkKe(n); }, 320);
+  else tkTanyaSelesai(true);
+}
+// TKD 5 dan 6: setiap ketikan langsung disimpan.
+function tkKetik(el) {
+  if (!tkBolehJawab()) return;
+  const n = +el.dataset.tkN, i = +el.dataset.tkI, v = tkBersih(el.value);
+  if (v !== el.value) el.value = v;
+  if (tkJenis() === 'isian') { if (v.trim()) T.jawaban[n] = v; else delete T.jawaban[n]; }
+  else {
+    const a = Array.isArray(T.jawaban[n]) ? T.jawaban[n].slice() : ['', ''];
+    a[i] = v;
+    if (a[0].trim() || a[1].trim()) T.jawaban[n] = a; else delete T.jawaban[n];
+  }
+  tkPerbaruiPanel(); simpanProgres();
+}
+// Tombol bantu untuk ponsel yang papan ketik angkanya tidak punya tanda minus.
+function tkMinus() {
+  if (!tkBolehJawab()) return;
+  const el = (T.tkFokus && document.body.contains(T.tkFokus)) ? T.tkFokus : $('#tk-in-0'); if (!el) return;
+  el.value = el.value.startsWith('-') ? el.value.slice(1) : '-' + el.value;
+  tkKetik(el); el.focus();
+}
+function tkKe(q, fokus) {
+  if (!tkBolehJawab() || q < 0 || q >= tkN()) return;
+  clearTimeout(T.tkMaju);
+  T.tkd.q = q; tkTanyaSelesai(false); tkTampil(fokus); simpanProgres();
+}
+function tkTanyaSelesai(tampil) {
+  const k = $('#tk-tanya'); if (!k || !tkBolehJawab()) return;
+  if (tampil) {
+    const N = tkN(), kurang = N - tkTerjawab();
+    const sebagian = Object.keys(T.jawaban).filter(n => tkSebagian(T.jawaban[n])).length, tanda = (T.tkd.tanda || []).length;
+    $('#tk-tanya-teks').innerHTML = `${kurang ? `<b>${kurang} soal belum dijawab${sebagian ? ` (${sebagian} di antaranya baru satu angka)` : ''}.</b> Soal yang kosong dihitung salah. ` : 'Semua soal sudah dijawab. '}${tanda ? `${tanda} soal masih ditandai. ` : ''}Setelah selesai, jawaban tidak bisa diubah lagi.`;
+  }
+  k.hidden = !tampil;
+  if (tampil) k.scrollIntoView({ block: 'nearest' });
+}
+function tkAkhiri(ket) {
+  if (!T || T.berhenti || !adalahTKD(T.tes)) return;
+  clearTimeout(T.tkMaju);
+  logT('bagian', `${ket}; ${tkTerjawab()} dari ${tkN()} soal terjawab`);
+  akhiriTes();
+}
+function tickTKD() {
+  const el = berlalu(T, Date.now()), total = durasiTesMs(T.tes, T.cfg);
+  if (T.proktor && Date.now() - autosaveTerakhir > AUTOSAVE_MS) autosaveServer();
+  if (el >= total) { tkAkhiri('Waktu habis'); return; }
+  // Waktu tetap berjalan, tetapi tidak ditampilkan ke peserta; bilah atas hanya menunjukkan soal yang sudah dijawab.
+  setBar(tkTerjawab() / tkN(), 0);
+  teksPosisi('');
+}
+// Papan ketik. TKD 3: A–D (atau 1–4) memilih. Semua: panah kiri/kanan berpindah soal (di luar kotak isian).
+// Di kotak isian: Enter pindah ke kotak berikutnya atau ke soal berikutnya.
+function tkTombol(e) {
+  if (!tkBolehJawab() || e.ctrlKey || e.metaKey || e.altKey) return;
+  const q = T.tkd.q || 0, t = e.target;
+  if (t && t.dataset && t.dataset.tkN) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const dua = $('#tk-in-1');
+    if (dua && t.id === 'tk-in-0') { dua.focus(); return; }
+    if (q < tkN() - 1) tkKe(q + 1, true); else tkTanyaSelesai(true);
+    return;
+  }
+  if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowright') { e.preventDefault(); tkKe(q + 1); }
+  else if (k === 'arrowleft') { e.preventDefault(); tkKe(q - 1); }
+  else if (tkJenis() === 'pilihan' && k.length === 1) {
+    const idx = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : '1234'.indexOf(k);
+    if (idx < 0) return;
+    e.preventDefault();
+    const el = document.querySelector(`#tk-soal .papi-opsi[data-i="${idx}"]`); if (el) tkPilih(el);
+  }
+}
+document.addEventListener('focusin', e => { if (T && e.target && e.target.dataset && e.target.dataset.tkN) T.tkFokus = e.target; });
+
+/* ================= Laporan: halaman hasil (versi lengkap saja) ================= */
+const TK_INFO = {
+  tkd3: { judul: 'Tes Kemampuan Dasar 3 (Analogi Verbal)', bentuk: n => `${n} soal analogi kata. Peserta memilih satu dari empat kata yang membuat pasangan kedua punya hubungan yang sama dengan pasangan pertama.` },
+  tkd5: { judul: 'Tes Kemampuan Dasar 5 (Aritmatika)', bentuk: n => `${n} soal cerita hitungan sehari-hari. Peserta mengetik jawaban berupa angka.` },
+  tkd6: { judul: 'Tes Kemampuan Dasar 6 (Analisa Matematis)', bentuk: n => `${n} soal deret angka. Peserta mengetik dua angka berikutnya; soal dihitung benar bila keduanya benar.` }
+};
+// Rentang skor tiap tingkat dari norma yang berlaku.
+function tkPita(L, tes, aspek, N) {
+  const awal = (NORMA_AWAL.find(x => x.tes === tes && x.aspek === aspek) || {}).batas || [1, 2, 3, 4];
+  const n = (L.norma || []).find(x => x.tes === tes && x.aspek === aspek), b = (n && Array.isArray(n.batas) && n.batas.length === 4 ? n.batas : awal).map(Number);
+  const ke = v => Math.ceil(v) - 1, r = (a, z) => a > z ? '–' : a === z ? String(a) : `${a}–${z}`;
+  return [r(0, ke(b[0])), r(Math.ceil(b[0]), ke(b[1])), r(Math.ceil(b[1]), ke(b[2])), r(Math.ceil(b[2]), ke(b[3])), r(Math.ceil(b[3]), N)];
+}
+function halTKD(H, L, h, no) {
+  const tes = h.tes, A = TES[tes].aspek[0], s = h.skor || {}, N = s.nSoal || 0, kat = hitungKategori(tes, s, h.cfg, L.norma, cfgPenuh(L.pengaturan))[0] || {};
+  const lv = kat.level, skala = (L.psikogram && L.psikogram.skala) || 5, pita = tkPita(L, tes, A.key, N), baris = ((L.psikogram && L.psikogram.baris) || []).find(b => (b.sumber || [])[0] === tes + '.' + A.key);
+  const butir = (h.data && h.data.butir) || '', info = TK_INFO[tes];
+  const dur = (new Date(h.selesai) - new Date(h.mulai)) / 1000 - (+h.jedaDetik || 0), kurang = N - (s.lengkap == null ? N : s.lengkap);
+  H.push({ isi: sek(no, `Intelegensi · ${info.judul}`, `Hasil ${info.judul}`,
+    `${info.bentuk(N)} Dikerjakan ${esc(fmtTgl(h.mulai))}, selama ${esc(durasiRingkas(dur))}${h.mode === 'Uji coba' ? ' (uji coba)' : ''}.`) + `
+    ${kurang ? `<p class="disc-kurang">${ikon('peringatan')}<span>${kurang} dari ${N} soal tidak dijawab dan dihitung salah.</span></p>` : ''}
+    <div class="mk-hero">
+      <div class="mk-skor${lv == null ? '' : ' lv' + lv}">
+        <p class="label">${esc(TES[tes].fungsi)}</p>
+        <p class="mk-angka"><b>${s.benar == null ? '–' : s.benar}</b><span>dari ${N} benar</span></p>
+        <p class="mk-tingkat">${esc(kat.label || 'Norma belum diisi')}</p>
+        ${baris ? `<p class="mk-psg">Nilai psikogram <b>${baris.skor}</b> dari ${skala}</p>` : ''}
+      </div>
+      <div class="mk-arti">
+        <p class="mk-def"><b>${esc(A.nama)}</b> ${esc(A.definisi)}</p>
+        <p class="mk-interp">${lv == null ? 'Norma untuk aspek ini belum diisi.' : esc(TEKS[tes][A.key][lv])}</p>
+      </div>
+    </div>
+    <div class="blok-alir"><h3 class="sub-judul">Norma</h3>
+      <div class="mk-pita">${pita.map((r, i) => `<div class="${i === lv ? 'aktif' : ''}"><b>${r}</b><span>${LEVEL[i]}</span>${skala === 5 ? `<small>${i + 1}</small>` : ''}</div>`).join('')}</div>
+      <p class="mk-ket">Skor mentah = jumlah soal benar (0–${N}).${skala === 5 ? ' Angka kecil di pojok = nilai pada psikogram skala 1–5.' : ''}</p>
+    </div>
+    ${butir ? `<div class="blok-alir"><h3 class="sub-judul">Jawaban per nomor</h3>
+      <div class="mk-grid">${butir.split('').map((v, i) => `<div class="${v === '1' ? 'b' : v === '0' ? 's' : 'k'}"><small>${i + 1}</small><b>${v === '1' ? '✓' : v === '0' ? '✗' : '–'}</b></div>`).join('')}</div>
+      <p class="mk-ket">✓ benar, ✗ salah, – tidak dijawab.${tes === 'tkd6' ? ' Soal dihitung benar bila kedua angka benar.' : ''} Kunci dan isi soal tidak dicetak di laporan.</p></div>` : ''}
     ${catatanTes(h)}` });
 }
 
@@ -10539,7 +11025,7 @@ function halamanLaporan(L, versi) {
   const PELENGKAP = ['disc', 'msdt'], hPel = L.hasil.filter(h => PELENGKAP.indexOf(h.tes) >= 0), hAkhir = adaPsg ? null : hPel[hPel.length - 1];
   const akhirPel = adaPsg ? null : { blok: blokAkhir, panjang: (t.kesimpulan || '').length > 2000,
     pindah: `<div class="akhir"><div class="akhir-bawah"><div class="int-mini ${si.kelas}">${ikon(si.ikon)}<div><b>${esc(si.judul)}</b><span>Kesimpulan & tanda tangan di halaman berikutnya.</span></div></div></div></div>` };
-  L.hasil.forEach(h => { const ak = h === hAkhir ? akhirPel : null; if (h.tes === 'disc') halDISC(H, L, h, nomor(), klien, ak); else if (h.tes === 'msdt') halMSDT(H, L, h, nomor(), klien, ak); else if (h.tes === 'papi') halPAPI(H, L, h, nomor(), klien); else if (!klien) (h.tes === 'ist' ? halIST : h.tes === 'mekanik' ? halMekanik : h.tes === 'kraepelin' ? halKraepelin : halPauli)(H, L, h, nomor()); });
+  L.hasil.forEach(h => { const ak = h === hAkhir ? akhirPel : null; if (h.tes === 'disc') halDISC(H, L, h, nomor(), klien, ak); else if (h.tes === 'msdt') halMSDT(H, L, h, nomor(), klien, ak); else if (h.tes === 'papi') halPAPI(H, L, h, nomor(), klien); else if (!klien) (h.tes === 'ist' ? halIST : h.tes === 'mekanik' ? halMekanik : adalahTKD(h.tes) ? halTKD : h.tes === 'kraepelin' ? halKraepelin : halPauli)(H, L, h, nomor()); });
   if (akhirPel && !hAkhir) H.push({ isi: sek(nomor(), 'Kesimpulan', 'Kesimpulan Psikolog') + `<p class="kosong-lap">Tes ${esc(bt.tes.filter(x => PELENGKAP.indexOf(x) >= 0).map(NAMA_TES).join(' dan ') || 'pelengkap')} belum dikerjakan.</p>` + blokAkhir });
 
   /* Integritas (versi lengkap saja) */
@@ -11304,6 +11790,15 @@ const CARA_BACA = {
     ['Tingkat', 'Skor 0–3 sangat rendah, 4–7 rendah, 8–11 cukup, 12–15 tinggi, 16–20 sangat tinggi (norma bawaan).'],
     ['Prinsip mekanis', 'Pengelompokan soal menurut prinsip yang diuji. Hanya gambaran, bukan skor tersendiri.'],
     ['IQ', 'Skor ini masuk ranah Intelegensi di psikogram, tetapi tidak ikut menentukan IQ. IQ hanya dari IST.']],
+  tkd3: [['Skor', 'Jumlah jawaban benar dari 40 soal analogi kata. Soal yang tidak dijawab dihitung salah.'],
+    ['Tingkat', 'Ditentukan dari norma yang berlaku untuk Kemampuan Analogi Verbal.'],
+    ['IQ', 'Skor ini masuk ranah Intelegensi di psikogram, tetapi tidak ikut menentukan IQ. IQ hanya dari IST.']],
+  tkd5: [['Skor', 'Jumlah jawaban benar dari 20 soal hitungan. Jawaban tidak bulat dianggap benar bila selisihnya paling banyak 0,005 dari kunci.'],
+    ['Tingkat', 'Ditentukan dari norma yang berlaku untuk Kemampuan Aritmatika.'],
+    ['IQ', 'Skor ini masuk ranah Intelegensi di psikogram, tetapi tidak ikut menentukan IQ. IQ hanya dari IST.']],
+  tkd6: [['Skor', 'Jumlah soal benar dari 30 soal deret angka. Soal dihitung benar bila kedua angka benar.'],
+    ['Tingkat', 'Ditentukan dari norma yang berlaku untuk Kemampuan Analisa Matematis.'],
+    ['IQ', 'Skor ini masuk ranah Intelegensi di psikogram, tetapi tidak ikut menentukan IQ. IQ hanya dari IST.']],
   ist: [['RW', 'Raw score: jumlah jawaban benar tiap subtes, paling tinggi 20.'], ['SW', 'Standard score: RW yang disetarakan dengan norma kelompok usia. Rata-rata 100.'],
     ['IQ', 'Jumlah RW sembilan subtes diubah menjadi SW total menurut norma usia, lalu menjadi IQ.'], ['Norma usia', 'Usia di bawah 21 memakai norma 21–25 tahun; usia di atas 40 memakai norma 36–40 tahun.']],
   kraepelin: [['Panker', 'Kecepatan kerja: rata-rata jumlah penjumlahan per lajur.'], ['Tianker', 'Ketelitian kerja: jumlah jawaban salah. Makin sedikit, makin teliti.'],
@@ -11608,6 +12103,7 @@ async function muatDataTes() {
   if (typeof PAPI_DATA === 'undefined' && !paksa('papidemo')) await muatSkrip('papi-data.js');
   if (typeof MSDT_DATA === 'undefined' && !paksa('msdtdemo')) await muatSkrip('msdt-data.js');
   if (typeof MK_DATA === 'undefined') await muatSkrip('mekanik-data.js');
+  if (typeof TKD_DATA === 'undefined') await muatSkrip('tkd-data.js');
   if (typeof IST_DATA === 'undefined' && typeof IST_DATA_DEMO !== 'undefined') window.IST_DATA = IST_DATA_DEMO;
   if (typeof DISC_DATA === 'undefined' && typeof DISC_DATA_DEMO !== 'undefined') window.DISC_DATA = DISC_DATA_DEMO;
   if (typeof PAPI_DATA === 'undefined' && typeof PAPI_DATA_DEMO !== 'undefined') window.PAPI_DATA = PAPI_DATA_DEMO;
@@ -11855,7 +12351,7 @@ function demoKodeContoh() {
 /* ================= Peristiwa ================= */
 // Soal IST, DISC, PAPI, dan MSDT diambil dari server saat tes dimulai.
 function muatKontenTes(tes, el, diam) {
-  return tes === 'ist' ? muatIST(el, diam) : tes === 'disc' ? muatDISC(el, diam) : tes === 'papi' ? muatPAPI(el, diam) : tes === 'msdt' ? muatMSDT(el, diam) : tes === 'mekanik' ? muatMekanik(el, diam) : Promise.resolve(true);
+  return tes === 'ist' ? muatIST(el, diam) : tes === 'disc' ? muatDISC(el, diam) : tes === 'papi' ? muatPAPI(el, diam) : tes === 'msdt' ? muatMSDT(el, diam) : tes === 'mekanik' ? muatMekanik(el, diam) : adalahTKD(tes) ? muatTKD(tes, el, diam) : Promise.resolve(true);
 }
 // Dipanggil saat peserta membuka petunjuk: soal diambil diam-diam selagi petunjuk dibaca, agar tes bisa langsung dimulai.
 function pramuatKonten(tes) { muatKontenTes(tes, null, true); }
@@ -11930,6 +12426,15 @@ const AKSI = {
   'mk-selesai': () => mkTanyaSelesai(true),
   'mk-selesai-batal': () => mkTanyaSelesai(false),
   'mk-selesai-ya': () => mkAkhiri('Diselesaikan peserta sebelum waktu habis'),
+  'tk-pilih': el => tkPilih(el),
+  'tk-nomor': el => tkKe(+el.dataset.q),
+  'tk-prev': () => tkKe((T.tkd.q || 0) - 1),
+  'tk-next': () => tkKe((T.tkd.q || 0) + 1),
+  'tk-minus': () => tkMinus(),
+  'tk-tanda': () => tkTanda(),
+  'tk-selesai': () => tkTanyaSelesai(true),
+  'tk-selesai-batal': () => tkTanyaSelesai(false),
+  'tk-selesai-ya': () => tkAkhiri('Diselesaikan peserta sebelum waktu habis'),
   'disc-pilih': el => discPilih(el),
   'disc-nomor': el => discKe(+el.dataset.q),
   'disc-prev': () => discKe((T.disc.q || 0) - 1),
@@ -12143,6 +12648,7 @@ document.addEventListener('input', e => {
   if (e.target.dataset && e.target.dataset.input === 'biaya') { const b = $('#biaya'); if (b) b.innerHTML = teksBiaya(S.klienBatch, Math.max(0, Math.floor(+e.target.value || 0))); }
   if (e.target.matches && e.target.matches('[data-mf],[data-af],[data-kf]')) aturNilaiModul(e.target, false);
   if (e.target.dataset && e.target.dataset.istN) istKetik(e.target);
+  if (e.target.dataset && e.target.dataset.tkN) tkKetik(e.target);
   if (e.target.id === 'f-kode') { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v !== e.target.value) e.target.value = v; }
 });
 document.addEventListener('change', e => {
@@ -12156,6 +12662,7 @@ document.addEventListener('keydown', e => {
   if (T.tes === 'papi') return papiTombol(e);
   if (T.tes === 'msdt') return msdtTombol(e);
   if (T.tes === 'mekanik') return mkTombol(e);
+  if (adalahTKD(T.tes)) return tkTombol(e);
   if (T.jedaSejak) return;
   let k = null;
   if (/^[0-9]$/.test(e.key)) k = e.key; else if (e.key === 'Backspace' || e.key === 'Delete') k = 'koreksi';
