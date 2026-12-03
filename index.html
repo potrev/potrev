@@ -896,6 +896,28 @@ button.oc-opsi:hover{border-color:var(--biru)}
   .oc-opsi{flex-direction:row;justify-content:flex-start;min-height:52px;padding:8px 12px;gap:12px;font-size:15px;text-align:left}
   .oc-opsi b{width:32px;height:32px;font-size:15px}
 }
+
+/* ---------- Akun saya: tanda tangan ---------- */
+.profil-psikolog{align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--garis);border-radius:12px;background:var(--lembar)}
+.profil-psikolog span{display:flex;flex-direction:column;gap:2px}
+.profil-psikolog small{color:var(--pudar);font-size:12.5px;line-height:1.4}
+.ttd-pad-wadah{display:flex;flex-direction:column;gap:8px}
+.ttd-pad{width:100%;height:170px;border:1.5px dashed var(--biru);border-radius:12px;touch-action:none;cursor:crosshair;
+  background:#fff linear-gradient(to right,#C9D1E3,#C9D1E3) no-repeat 6% 72%/88% 1px}
+.ttd-pad-wadah .catatan-kecil{margin:0}
+#ttd-tombol .ik-ui{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+.ttd-lap{border:1px solid var(--garis);border-radius:12px;background:#fff;padding:16px 20px;max-width:320px;color:#132449;font-size:13px;line-height:1.4}
+.ttd-lap p{margin:0}
+.ttd-lap .peran{color:#556074;font-size:12px}
+.ttd-lap .img{height:72px;display:flex;align-items:center;margin:6px 0 4px}
+.ttd-lap .img img{max-height:72px;max-width:220px}
+.ttd-lap .img span{color:#8A94A6;font-size:12px;font-style:italic}
+.ttd-lap .nama{font-weight:800;border-top:1px solid #132449;padding-top:6px}
+.ttd-lap .sipp{color:#556074;font-size:12px}
+.ttd-lap .ttd-lap-kosong{color:var(--pudar);font-size:13px}
+.pengingat-akun{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pengingat-akun .ik-ui{width:18px;height:18px;flex:none}
+.pengingat-akun span{flex:1;min-width:200px}
 /* ================= Laporan A4 ================= */
 .lap-wadah{--skala:1;background:var(--isi-kuat,#D9DCE5);border-radius:20px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:16px;overflow-x:auto}
 .hal{zoom:var(--skala);width:210mm;height:297mm;flex:none;position:relative;overflow:hidden;background:#fff;color:#1B2433;box-shadow:0 2px 16px rgba(0,0,0,.3);
@@ -5722,6 +5744,8 @@ const IK = {
   kiri: '<path d="m14.5 6-6 6 6 6"/>',
   kanan: '<path d="m9.5 6 6 6-6 6"/>',
   bendera: '<path d="M5.5 21V4.5"/><path d="M5.5 4.5h11l-2.2 4 2.2 4h-11"/>',
+  pena: '<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14.5 7.5 2 2"/>',
+  unggah: '<path d="M12 15.5V4.5"/><path d="m7.5 9 4.5-4.5L16.5 9"/><path d="M4.5 15v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/>',
   tambah: '<path d="M12 5.5v13M5.5 12h13"/>',
   cek: '<path d="m5.5 12.5 4.2 4.2L18.5 7.5"/>',
   jam: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -5747,7 +5771,7 @@ function kepala(polos) {
   if (staf) return sisiNav();
   if (polos) return '';
   let kanan = '';
-  if (S.user) kanan = `<nav class="kepala-aksi" aria-label="Akun"><span class="siapa">${esc(S.user.nama)}</span><button class="tombol teks" data-aksi="keluar-staf">Keluar</button></nav>`;
+  if (S.user) kanan = `<nav class="kepala-aksi" aria-label="Akun"><span class="siapa">${esc(S.user.nama)}</span>${S.user.wajibGanti ? '' : '<button class="tombol teks" data-aksi="profil">Akun saya</button>'}<button class="tombol teks" data-aksi="keluar-staf">Keluar</button></nav>`;
   else if (P && P.state) kanan = `<div class="kepala-aksi"><span class="siapa">${esc((P.state.biodata && P.state.biodata.nama) || 'Peserta')}<span class="mono">${esc(P.kode)}</span></span></div>`;
   return `<div class="pita"><header class="kepala">
     <div class="merek">${kp ? `${kp.logo ? `<img class="logo-klien" src="${kp.logo}" alt="">` : tandaLogo(30, '#2240B0', '#FFFFFF')}<span class="merek-nama">${esc(kp.nama)}<small>Psikotes oleh ${esc(lembaga())}</small></span>`
@@ -5764,7 +5788,7 @@ function sisiNav() {
     ${S.klien ? `<div class="sn-klien"><small>${S.user.role === 'psikolog' ? 'Psikolog' : 'Admin'}</small><b>${esc(S.klien.nama)}</b></div>` : ''}
     <nav class="tab" role="tablist" aria-label="Menu">${utama.map(tombol).join('')}${lain.length ? `<span class="sn-label">Sistem</span>${lain.map(tombol).join('')}` : ''}</nav>
     <div class="sn-akun">
-      <button class="sn-profil" data-aksi="profil" ${aktif === 'profil' ? 'aria-current="page"' : ''} title="Profil & password"><span class="avatar">${esc(inisialNama(S.user.nama))}</span><span><b>${esc(S.user.nama)}</b><small>Profil & password</small></span></button>
+      <button class="sn-profil" data-aksi="profil" ${aktif === 'profil' ? 'aria-current="page"' : ''} title="Akun saya: nama, SIPP, tanda tangan, dan password"><span class="avatar">${esc(inisialNama(S.user.nama))}</span><span><b>${esc(S.user.nama)}</b><small>Akun saya · tanda tangan & SIPP</small></span></button>
       <button class="sn-keluar" data-aksi="keluar-staf" title="Keluar" aria-label="Keluar">${ik('keluar')}</button>
     </div>
   </aside>`;
@@ -10094,6 +10118,7 @@ async function vStaf(tab) {
   S.nav = S.tab;
   render(kepala() + `<main class="wrap lebar">
     <div class="staf-kepala"><h1>${TAB.find(x => x[0] === S.tab)[1]}</h1>${pakaiKlien ? pilihKlien() : ''}</div>
+    ${S.tab === 'ringkasan' && S.user.psikolog && (!S.user.sipp || !S.user.ttdAda) ? `<div class="notis peringatan pengingat-akun">${ik('pena')}<span>${[S.user.sipp ? '' : 'SIPP', S.user.ttdAda ? '' : 'tanda tangan'].filter(Boolean).join(' dan ')} Anda belum diisi, sehingga belum tampil di laporan yang Anda review.</span><button class="tombol sekunder kecil" data-aksi="profil">Lengkapi di Akun saya</button></div>` : ''}
     <section id="isi-tab"><p class="memuat">Memuat…</p></section>
   </main>`);
   ({ ringkasan: tabRingkasan, klien: tabKlien, modul: tabModul, kode: tabKode, peserta: tabPeserta, pemakaian: tabPemakaian, akun: tabAkun, norma: tabNorma, pengaturan: tabPengaturan })[S.tab]();
@@ -10893,25 +10918,36 @@ async function simpanPengaturan(f) {
 }
 
 /* ---------- Profil ---------- */
+// Akun saya: nama & gelar, SIPP, tanda tangan (digambar langsung atau diunggah), status psikolog (superadmin), dan password.
 async function vProfil(pesan) {
+  if (S.user && S.user.wajibGanti) return vPasswordBaru();
   S.nav = 'profil';
   render(kepala() + `<main class="wrap sempit"><p class="memuat">Memuat…</p></main>`);
   let pr; try { pr = (await panggil('profil')).profil; } catch (e) { return; }
-  S.ttdBaru = undefined;
+  S.ttdBaru = undefined; S.profilTtd = pr.ttd || '';
+  const sup = isSuper(), psi = !!S.user.psikolog;
   render(kepala() + `<main class="wrap sempit">
-    <div class="tumpuk"><h1>Profil & password</h1><p class="lead">Username <b>${esc(S.user.username)}</b>, masuk sebagai ${esc(labelPeran())}.</p></div>
+    <div class="tumpuk"><h1>Akun saya</h1><p class="lead">Username <b>${esc(S.user.username)}</b>, masuk sebagai ${esc(labelPeran())}.</p></div>
     ${pesan || ''}
     <form class="lembar" data-form="profil" novalidate>
-      <h2>Identitas tanda tangan</h2>
-      <p class="catatan-kecil">${S.user.psikolog ? 'Nama, SIPP, dan tanda tangan ini tampil di laporan yang Anda review sebagai psikolog, termasuk laporan yang sudah direview sebelumnya.' : 'Nama ini tampil di aplikasi.'}</p>
-      <label class="isian"><span>Nama & gelar</span><input name="nama" required maxlength="120" value="${esc(pr.nama)}" placeholder="mis. Nama, M.Psi., Psikolog"></label>
-      <label class="isian"><span>Nomor SIPP</span><input name="sipp" maxlength="60" value="${esc(pr.sipp)}"></label>
-      <div class="isian"><span>Tanda tangan (gambar)</span>
-        <div class="ttd-kotak" id="ttd-pratinjau">${pr.ttd ? `<img src="${pr.ttd}" alt="Tanda tangan">` : '<span class="catatan-kecil">Belum ada</span>'}</div>
-        <span class="aksi"><label class="tombol sekunder kecil">Pilih gambar<input type="file" accept="image/png,image/jpeg" data-ubah="ttd" hidden></label>
-        ${pr.ttd ? '<button type="button" class="tombol teks kecil" data-aksi="hapus-ttd">Hapus</button>' : ''}</span>
-        <small>PNG atau JPG, latar putih/transparan. Tampil di laporan yang sudah Anda review.</small></div>
-      <button class="tombol utama" type="submit">Simpan profil</button>
+      <h2>Identitas & tanda tangan</h2>
+      <p class="catatan-kecil">${psi ? 'Nama, SIPP, dan tanda tangan ini tampil di laporan yang Anda review sebagai psikolog, termasuk laporan yang sudah direview sebelumnya.' : sup ? 'Centang pilihan di bawah bila Anda juga mereview laporan sebagai psikolog.' : 'Nama ini tampil di aplikasi.'}</p>
+      ${sup ? `<label class="cek profil-psikolog"><input type="checkbox" name="psikolog" data-ubah="profil-psikolog" ${psi ? 'checked' : ''}><span><b>Saya psikolog pemeriksa</b><small>Boleh mereview dan menandatangani laporan semua klien. Nama, SIPP, dan tanda tangan tampil di laporan.</small></span></label>` : ''}
+      <label class="isian"><span>Nama & gelar</span><input name="nama" required maxlength="120" value="${esc(pr.nama)}" placeholder="mis. Nama, M.Psi., Psikolog" data-input="profil"></label>
+      <label class="isian"><span>Nomor SIPP</span><input name="sipp" maxlength="60" value="${esc(pr.sipp)}" placeholder="Nomor Surat Izin Praktik Psikologi" data-input="profil"></label>
+      <div class="isian"><span>Tanda tangan</span>
+        <div class="ttd-kotak" id="ttd-pratinjau">${ttdIsi(pr.ttd)}</div>
+        <div class="ttd-pad-wadah" id="ttd-pad-wadah" hidden>
+          <canvas id="ttd-pad" class="ttd-pad" aria-label="Area untuk menggambar tanda tangan"></canvas>
+          <p class="catatan-kecil">Gambar tanda tangan di dalam kotak dengan mouse, jari, atau stylus.</p>
+          <span class="aksi"><button type="button" class="tombol sekunder kecil" data-aksi="ttd-ulang">Ulangi</button><button type="button" class="tombol sekunder kecil" data-aksi="ttd-batal">Batal</button><button type="button" class="tombol utama kecil" data-aksi="ttd-pakai">Pakai tanda tangan ini</button></span>
+        </div>
+        <span class="aksi" id="ttd-tombol"><button type="button" class="tombol sekunder kecil" data-aksi="ttd-gambar">${ik('pena')}Gambar langsung</button>
+          <label class="tombol sekunder kecil">${ik('unggah')}Unggah gambar<input type="file" accept="image/png,image/jpeg" data-ubah="ttd" hidden></label>
+          <button type="button" class="tombol teks kecil" data-aksi="hapus-ttd" ${pr.ttd ? '' : 'hidden'}>Hapus</button></span>
+        <small>Unggah file PNG atau JPG berlatar putih atau transparan, atau gambar langsung di layar.</small></div>
+      <div class="isian"><span>Pratinjau di laporan</span><div class="ttd-lap" id="ttd-lap"></div></div>
+      <button class="tombol utama" type="submit">Simpan</button>
     </form>
     <form class="lembar" data-form="ganti-password" novalidate>
       <h2>Ganti password</h2>
@@ -10921,17 +10957,71 @@ async function vProfil(pesan) {
       <button class="tombol utama" type="submit">Simpan password</button>
     </form>
   </main>`);
+  pratinjauTtdLap();
+}
+const ttdIsi = d => d ? `<img src="${d}" alt="Tanda tangan">` : '<span class="catatan-kecil">Belum ada tanda tangan</span>';
+const ttdKini = () => S.ttdBaru !== undefined ? S.ttdBaru : S.profilTtd;
+// Blok tanda tangan seperti di halaman Ringkasan laporan.
+function pratinjauTtdLap() {
+  const w = $('#ttd-lap'), f = $('form[data-form="profil"]'); if (!w || !f) return;
+  const nama = f.elements.nama.value.trim(), sipp = f.elements.sipp.value.trim(), d = ttdKini();
+  const psi = f.elements.psikolog ? f.elements.psikolog.checked : !!S.user.psikolog;
+  const kota = (S.pengaturan && S.pengaturan.kotaTtd) || 'Kota';
+  w.innerHTML = psi ? `<p>${esc(kota)}, ${esc(fmtTanggal(new Date().toISOString(), true))}</p><p class="peran">Psikolog pemeriksa</p>
+    <div class="img">${d ? `<img src="${d}" alt="">` : '<span>Tanda tangan belum ada</span>'}</div>
+    <p class="nama">${esc(nama || 'Nama belum diisi')}</p><p class="sipp">${esc([/psikolog/i.test(nama) ? '' : 'Psikolog', sipp ? 'SIPP ' + sipp : 'SIPP belum diisi'].filter(Boolean).join(' · '))}</p>`
+    : '<p class="ttd-lap-kosong">Akun ini tidak menandatangani laporan.</p>';
+  const h = $('[data-aksi="hapus-ttd"]'); if (h) h.hidden = !d;
 }
 function bacaTtd(el) {
   const f = el.closest('form');
-  bacaGambar(el.files && el.files[0], 360, 140, data => { S.ttdBaru = data; $('#ttd-pratinjau').innerHTML = `<img src="${data}" alt="Tanda tangan baru">`; },
+  bacaGambar(el.files && el.files[0], 360, 140, data => { S.ttdBaru = data; $('#ttd-pratinjau').innerHTML = ttdIsi(data); el.value = ''; pratinjauTtdLap(); },
     pesan => { el.value = ''; if (f) pesanForm(f, notis(pesan, 'galat')); });
+}
+function hapusTtd() { S.ttdBaru = ''; $('#ttd-pratinjau').innerHTML = '<span class="catatan-kecil">Tanda tangan akan dihapus saat disimpan</span>'; pratinjauTtdLap(); }
+// Papan tanda tangan: digambar dengan mouse, jari, atau stylus; hasilnya dipotong ke area coretan dan disimpan sebagai PNG transparan.
+function bukaPadTtd(buka) {
+  const w = $('#ttd-pad-wadah'), t = $('#ttd-tombol'); if (!w) return;
+  w.hidden = !buka; t.hidden = buka; $('#ttd-pratinjau').hidden = buka;
+  if (buka) siapkanPadTtd();
+}
+function siapkanPadTtd() {
+  const c = $('#ttd-pad'), x = c.getContext('2d'), dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect();
+  c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#14213D'; x.lineWidth = 2.6;
+  const pad = S.ttdPad = { ada: false, p: null, m: null };
+  const titik = e => { const b = c.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  c.onpointerdown = e => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (er) { /* abaikan */ }
+    pad.p = pad.m = titik(e); x.beginPath(); x.arc(pad.p.x, pad.p.y, x.lineWidth / 2, 0, Math.PI * 2); x.fillStyle = x.strokeStyle; x.fill(); pad.ada = true; };
+  c.onpointermove = e => { if (!pad.p) return; e.preventDefault(); const q = titik(e), m = { x: (pad.p.x + q.x) / 2, y: (pad.p.y + q.y) / 2 };
+    x.beginPath(); x.moveTo(pad.m.x, pad.m.y); x.quadraticCurveTo(pad.p.x, pad.p.y, m.x, m.y); x.stroke(); pad.p = q; pad.m = m; };
+  c.onpointerup = c.onpointercancel = c.onpointerleave = () => { if (pad.p) { x.beginPath(); x.moveTo(pad.m.x, pad.m.y); x.lineTo(pad.p.x, pad.p.y); x.stroke(); } pad.p = null; };
+}
+function ulangPadTtd() { const c = $('#ttd-pad'); if (!c) return; c.getContext('2d').clearRect(0, 0, c.width, c.height); if (S.ttdPad) S.ttdPad.ada = false; }
+function pakaiPadTtd() {
+  const c = $('#ttd-pad'), f = $('form[data-form="profil"]'); if (!c) return;
+  if (!S.ttdPad || !S.ttdPad.ada) return pesanForm(f, notis('Gambar tanda tangan dulu di dalam kotak.', 'galat'));
+  // Potong ke area coretan (dengan sedikit ruang) agar tanda tangan tampil penuh di laporan.
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return pesanForm(f, notis('Gambar tanda tangan dulu di dalam kotak.', 'galat'));
+  const ruang = Math.round(6 * (window.devicePixelRatio || 1)); x0 = Math.max(0, x0 - ruang); y0 = Math.max(0, y0 - ruang); x1 = Math.min(c.width - 1, x1 + ruang); y1 = Math.min(c.height - 1, y1 + ruang);
+  const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+  o.toBlob(b => bacaGambar(b, 360, 140, data => { S.ttdBaru = data; $('#ttd-pratinjau').innerHTML = ttdIsi(data); bukaPadTtd(false); pratinjauTtdLap(); },
+    pesan => pesanForm(f, notis(pesan, 'galat'))), 'image/png');
 }
 async function simpanProfil(f) {
   const d = { nama: f.elements.nama.value.trim(), sipp: f.elements.sipp.value.trim() };
+  if (!d.nama) return pesanForm(f, notis('Nama & gelar wajib diisi.', 'galat'));
   if (S.ttdBaru !== undefined) d.ttd = S.ttdBaru;
-  try { const r = await panggil('simpanProfil', d); S.user = r.user; vProfil(notis('Profil tersimpan.', 'ok')); }
-  catch (e) { if (e.kode !== 'SESI') pesanForm(f, notis(e.message, 'galat')); }
+  const btn = f.querySelector('button[type="submit"]'); btn.disabled = true;
+  try {
+    // Superadmin: status psikolog pemeriksa diubah lewat pengaturan akun (hanya superadmin yang boleh).
+    if (f.elements.psikolog && f.elements.psikolog.checked !== !!S.user.psikolog) await panggil('ubahAkun', { username: S.user.username, psikolog: f.elements.psikolog.checked });
+    const r = await panggil('simpanProfil', d); S.user = r.user;
+    const kurang = S.user.psikolog ? [r.user.sipp ? '' : 'SIPP', r.user.ttdAda ? '' : 'tanda tangan'].filter(Boolean) : [];
+    vProfil(notis(kurang.length ? `Tersimpan. ${kurang.join(' dan ')} belum diisi, sehingga belum tampil di laporan.` : 'Tersimpan. Perubahan langsung tampil di laporan yang Anda review.', kurang.length ? 'peringatan' : 'ok'));
+  } catch (e) { btn.disabled = false; if (e.kode !== 'SESI') pesanForm(f, notis(e.message, 'galat')); }
 }
 async function gantiPassword(f) {
   const E = f.elements;
@@ -13007,7 +13097,11 @@ const AKSI = {
   'reset-ya': el => { const baru = passwordAcak(); ubahAkun({ username: el.dataset.u, passwordBaru: baru }, kotakSalin(`Password ${el.dataset.u} direset. Sampaikan password sementara ini; saat masuk, ${el.dataset.u} akan diminta membuat password baru sendiri:`, `Username: ${el.dataset.u}  ·  Password sementara: ${baru}`)); },
   'reset-batal': () => tabAkun(),
   'buat-password': () => { const f = $('#u-password'); if (f) f.value = passwordAcak(); },
-  'hapus-ttd': () => { S.ttdBaru = ''; $('#ttd-pratinjau').innerHTML = '<span class="catatan-kecil">Akan dihapus saat disimpan</span>'; },
+  'hapus-ttd': () => hapusTtd(),
+  'ttd-gambar': () => bukaPadTtd(true),
+  'ttd-batal': () => bukaPadTtd(false),
+  'ttd-ulang': () => ulangPadTtd(),
+  'ttd-pakai': () => pakaiPadTtd(),
   'salin': el => salinTeks(el, el.dataset.teks),
   'muat-ulang-halaman': () => location.reload()
 };
@@ -13073,6 +13167,7 @@ const UBAH = {
   'pilih-semua-peserta': el => { document.querySelectorAll('.pilih-peserta').forEach(x => { x.checked = el.checked; }); perbaruiPilihPeserta(); },
   'peran-akun': el => { $('#akun-klien').hidden = el.value === 'superadmin'; $('#akun-psikolog').hidden = el.value !== 'superadmin'; },
   'ttd': el => bacaTtd(el),
+  'profil-psikolog': () => pratinjauTtdLap(),
   'ac-setuju': el => { const b = $('#ac-mulai'); if (b) b.disabled = !el.checked; }
 };
 document.addEventListener('click', e => {
@@ -13093,6 +13188,7 @@ document.addEventListener('submit', e => {
 document.addEventListener('input', e => {
   if (e.target.dataset && e.target.dataset.input === 'cari') { S.filter.cari = e.target.value; gambarDaftarPeserta(); }
   if (e.target.dataset && e.target.dataset.input === 'cari-komp') { S.acCari = e.target.value; saringKompAC(); }
+  if (e.target.dataset && e.target.dataset.input === 'profil') pratinjauTtdLap();
   if (e.target.dataset && e.target.dataset.input === 'foto-kb') { const b = $('#perkiraan-foto'); if (b) b.innerHTML = perkiraanFoto(e.target.value, S.pengaturan); }
   if (e.target.dataset && e.target.dataset.input === 'biaya') { const b = $('#biaya'); if (b) b.innerHTML = teksBiaya(S.klienBatch, Math.max(0, Math.floor(+e.target.value || 0))); }
   if (e.target.matches && e.target.matches('[data-mf],[data-af],[data-kf]')) aturNilaiModul(e.target, false);
