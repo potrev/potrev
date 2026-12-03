@@ -4042,7 +4042,8 @@ function stempelWaktu(d) {
 function buatServer(db) {
   function galat(pesan, kode) { var e = new Error(pesan); e.kode = kode || ''; return e; }
   function kini() { return new Date().toISOString(); }
-  function hariIni() { return kini().slice(0, 10); }
+  // Tanggal hari ini menurut WIB (UTC+7). Batas berlaku kode tes dan masa langganan klien berakhir pukul 23.59 WIB pada tanggalnya.
+  function hariIni() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
   function teks(v, maks) { return String(v == null ? '' : v).trim().slice(0, maks || 200); }
   function batasi(v, min, maks, awal) { v = +v; if (isNaN(v)) return awal; return Math.min(maks, Math.max(min, v)); }
   function acakTeks(n, alf) { var s = ''; for (var i = 0; i < n; i++) s += alf.charAt(Math.floor(db.acak() * alf.length)); return s; }
@@ -4162,7 +4163,7 @@ function buatServer(db) {
     if (!t || t.status === 'Dihapus') throw galat('Kode tes tidak ditemukan. Periksa kembali kode yang Anda terima.', 'TOKEN');
     if (!t.aktif || !b || !b.aktif) throw galat('Kode tes ini sudah dinonaktifkan. Hubungi penyelenggara.', 'TOKEN');
     if (t.status === 'Selesai') throw galat('Kode tes ini sudah selesai dipakai. Terima kasih.', 'TOKEN');
-    if (b.berlakuSampai && hariIni() > b.berlakuSampai) throw galat('Kode tes ini sudah melewati batas berlaku (' + b.berlakuSampai + ').', 'TOKEN');
+    if (b.berlakuSampai && hariIni() > b.berlakuSampai) throw galat('Kode tes ini sudah melewati batas berlaku (' + b.berlakuSampai + ' pukul 23.59 WIB).', 'TOKEN');
     if (!statusKlien(k).ok) throw galat('Kode tes ini belum bisa dipakai saat ini. Hubungi penyelenggara.', 'TOKEN');
   }
   function statePeserta(t, b, k) {
@@ -10646,7 +10647,7 @@ async function vBuatBatch(pesan, modulId) {
       <div class="grid-isian">
         <label class="isian"><span>Posisi</span><input name="posisi" maxlength="120"><small>Jika diisi, otomatis terisi di biodata.</small></label>
         <label class="isian"><span>Jumlah kode *</span><input name="jumlah" type="number" min="1" max="300" value="10" data-input="biaya"></label>
-        <label class="isian"><span>Berlaku sampai</span><input name="berlakuSampai" type="date"></label>
+        <label class="isian"><span>Berlaku sampai</span><input name="berlakuSampai" type="date"><small>Kode bisa dibuka sampai pukul 23.59 WIB pada tanggal ini. Kosongkan bila tanpa batas.</small></label>
         <label class="isian"><span>Durasi</span><select name="mode"><option value="Penuh">Penuh (sesuai pengaturan)</option><option value="Uji coba">Uji coba (durasi singkat)</option></select><small id="ket-mode">${ketModeBatch(S.jenisBatch)}</small></label>
       </div>
       <div id="status-klien-batch">${k && !k.status.ok ? notis(k.status.alasan + ' Hubungi PotRev untuk memperpanjang.', 'galat') : ''}</div>
@@ -10706,7 +10707,7 @@ function gambarBatch(r, pesan) {
       <div class="meta"><span>Modul <b>${esc(b.modulNama)}</b></span>${b.posisi ? `<span>Posisi: ${esc(b.posisi)}</span>` : ''}
         ${asm ? `<span>${esc(labelAsesmen(b.asesmenInfo, b.kasus, true))}</span><span>${b.menit ? b.menit + ' menit' : 'Tanpa batas waktu'}</span>` : `<span>${b.tes.map(NAMA_TES).join(b.acak ? ', ' : ', lalu ')}${b.acak ? ' (urutan diacak)' : ''}</span><span>Psikogram skala ${b.skala}</span>`}${b.mode === 'Uji coba' ? '<span class="chip draf">Uji coba</span>' : ''}
         <span>${b.kamera ? `Kamera, foto ±${fmt(b.intervalFoto, 1)} mnt` : 'Tanpa kamera'}</span>${asm ? '' : `<span>Peringatan ${b.batasPeringatan}× ${b.lingkupPeringatan === 'sesi' ? 'per sesi' : 'per tes'}</span>`}
-        <span>${b.berlakuSampai ? 'Berlaku s/d ' + fmtTanggal(b.berlakuSampai) : 'Tanpa batas waktu'}</span>${b.biaya ? `<span>${fmt(b.biaya, 2)} token</span>` : ''}
+        <span>${b.berlakuSampai ? 'Berlaku s/d ' + fmtTanggal(b.berlakuSampai) + ', 23.59 WIB' : 'Tanpa batas waktu'}</span>${b.biaya ? `<span>${fmt(b.biaya, 2)} token</span>` : ''}
         ${b.aktif ? '<span class="chip ok">Aktif</span>' : '<span class="chip">Nonaktif</span>'}</div>
     </div>
     ${pesan || ''}
