@@ -2248,43 +2248,49 @@ details.lipat.ac-bagian summary b{font-size:16px}
 @keyframes amRad{0%,80%{transform:scale(0) rotate(-18deg)}88%,100%{transform:scale(1) rotate(0)}}
 .am-chip2{transform-box:fill-box;transform-origin:center;animation:amChip2 16s ease infinite both}
 @keyframes amChip2{0%,88%{transform:scale(.6);opacity:0}91%,100%{transform:scale(1);opacity:1}}
-/* ---------- OCEAN (Big Five) ---------- */
-.oc-profil{border:.25mm solid #DDE3EE;border-radius:4mm;padding:3.4mm 4.4mm 2.4mm;margin-bottom:2.4mm;display:flex;flex-direction:column;gap:2.2mm}
-.oc-baris,.oc-zona-kepala,.oc-sumbu{display:grid;grid-template-columns:46mm 1fr 24mm;gap:4mm;align-items:center}
-.oc-nama{display:flex;gap:2.4mm;align-items:center}
-.oc-nama span{display:flex;flex-direction:column;font:700 8.6pt/1.2 "Plus Jakarta Sans",Arial,sans-serif;color:#132449}
-.oc-nama small,.oc-d small{font:500 7.2pt/1.3 "Plus Jakarta Sans",Arial,sans-serif;color:#556074}
-.oc-huruf{display:grid;place-items:center;flex:none;width:7.4mm;height:7.4mm;border-radius:2mm;background:#2240B0;color:#fff;font:800 11pt/1 "Plus Jakarta Sans",Arial,sans-serif}
+/* ---------- OCEAN (Big Five): profil dua arah, tanpa kesan "makin tinggi makin baik" ---------- */
+.oc-profil{border:.25mm solid #DDE3EE;border-radius:4mm;padding:3.4mm 4.4mm 2.4mm;margin-bottom:2.4mm;display:flex;flex-direction:column;gap:2.4mm}
+.oc-baris,.oc-zona-kepala,.oc-sumbu{display:grid;grid-template-columns:44mm 19mm 1fr 19mm 11mm;gap:2.6mm;align-items:center}
+.oc-nama{display:flex;gap:2.2mm;align-items:center;font:700 8.4pt/1.2 "Plus Jakarta Sans",Arial,sans-serif;color:#132449}
+.oc-huruf{display:grid;place-items:center;flex:none;width:7mm;height:7mm;border-radius:2mm;background:#132449;color:#fff;font:800 10.5pt/1 "Plus Jakarta Sans",Arial,sans-serif}
 .oc-huruf.kecil{width:6mm;height:6mm;font-size:9pt;border-radius:1.6mm}
-.oc-jalur{position:relative;height:5.2mm;border-radius:1.4mm;overflow:visible}
+.oc-kutub{font:600 7.4pt/1.2 "Plus Jakarta Sans",Arial,sans-serif;color:#8A94A6}
+.oc-kutub.kiri{text-align:right}
+.oc-kutub.aktif{color:#132449;font-weight:800}
+.oc-jalur{position:relative;height:5mm}
 .oc-jalur i{position:absolute;top:0;bottom:0}
-.oc-jalur i.z0{left:0;background:#F1F3F7;border-radius:1.4mm 0 0 1.4mm}
-.oc-jalur i.z1{background:#E6EBF6}
-.oc-jalur i.z2{background:#D6DFF5;border-radius:0 1.4mm 1.4mm 0}
+.oc-jalur i.z0{left:0;background:#E3E9F6;border-radius:1.4mm 0 0 1.4mm}
+.oc-jalur i.z1{background:#F4F6FA}
+.oc-jalur i.z2{background:#E3E9F6;border-radius:0 1.4mm 1.4mm 0}
+.oc-jalur i.tengah{left:50%;width:.3mm;margin-left:-.15mm;background:#B9C2D3;top:-.6mm;bottom:-.6mm}
 .oc-jalur em{position:absolute;top:50%;width:4.2mm;height:4.2mm;margin:-2.1mm 0 0 -2.1mm;border-radius:50%;background:#132449;border:.7mm solid #fff;box-shadow:0 0 0 .25mm #132449}
-.oc-nilai{display:flex;align-items:center;gap:2mm;justify-content:flex-end}
-.oc-nilai b{font:800 11pt/1 "Plus Jakarta Sans",Arial,sans-serif;color:#132449;font-variant-numeric:tabular-nums}
-.oc-tk{display:inline-block;white-space:nowrap;padding:.5mm 1.8mm;border-radius:10mm;font:700 6.6pt "Plus Jakarta Sans",Arial,sans-serif}
-.oc-tk.t0{background:#EEF1F6;color:#44506A}.oc-tk.t1{background:#E4EAFB;color:#2240B0}.oc-tk.t2{background:#2240B0;color:#fff}.oc-tk.tx{background:#F4F5F8;color:#8A94A6}
+.oc-angka{font:800 10.5pt/1 "Plus Jakarta Sans",Arial,sans-serif;color:#132449;font-variant-numeric:tabular-nums;text-align:right}
 .oc-zona-label{display:flex;font:600 6.6pt "Plus Jakarta Sans",Arial,sans-serif;color:#8A94A6}
 .oc-zona-label span{text-align:center}
 .oc-sumbu > div{position:relative;height:3mm}
 .oc-sumbu > div span{position:absolute;transform:translateX(-50%);font:600 6.6pt "Plus Jakarta Sans",Arial,sans-serif;color:#8A94A6}
+.oc-tk{display:inline-block;white-space:nowrap;padding:.5mm 1.8mm;border-radius:10mm;font:700 6.6pt "Plus Jakarta Sans",Arial,sans-serif;background:#E4EAFB;color:#132449}
+.oc-tk.imbang{background:#EEF1F6;color:#44506A}.oc-tk.kosong{background:#F4F5F8;color:#8A94A6}
 .oc-ket{font-size:7.4pt;line-height:1.45;color:#556074;margin:0 0 3mm}
-.oc-ringkas{background:#F4F6FB;border-radius:3.4mm;padding:3mm 4mm;margin-bottom:3.4mm}
-.oc-ringkas h3{font-size:8.6pt;margin:0 0 1mm;color:#132449}
+.oc-ringkas{background:#F4F6FB;border-radius:3.4mm;padding:3mm 4mm;margin-bottom:3.4mm;display:flex;flex-direction:column;gap:1.2mm}
+.oc-ringkas h3{font-size:8.6pt;margin:0;color:#132449}
 .oc-ringkas p{font-size:8.4pt;line-height:1.5;color:#2B3445;margin:0}
+.oc-ringkas p.oc-netral{font-size:7.6pt;color:#556074}
 .oc-d{display:flex;gap:2mm;align-items:center;white-space:nowrap}
 .oc-d span{display:flex;flex-direction:column;font:700 8pt/1.2 "Plus Jakarta Sans",Arial,sans-serif;color:#132449}
+.oc-d small{font:500 7.2pt/1.3 "Plus Jakarta Sans",Arial,sans-serif;color:#556074}
 .oc-def td,.oc-int td{vertical-align:top;line-height:1.45}
 .oc-def td.oc-d,.oc-int td.oc-d{vertical-align:middle;width:46mm}
-.oc-int td.oc-c,.oc-int th.oc-c{width:20mm;text-align:center;vertical-align:middle}
+.oc-pol{display:block;font:800 7.8pt/1.3 "Plus Jakarta Sans",Arial,sans-serif;color:#132449;margin-bottom:.4mm}
+.oc-int td.oc-c,.oc-int th.oc-c{width:24mm;text-align:center;vertical-align:middle}
 .oc-int td.oc-c b{display:block;font:800 10pt/1.2 "Plus Jakarta Sans",Arial,sans-serif;color:#132449;margin-bottom:.8mm}
+.oc-sesuai{display:block;margin-top:1.2mm;padding:1.2mm 2mm;border-radius:1.6mm;background:#F4F6FB;font-size:7.6pt;color:#2B3445}
+.oc-sesuai b{color:#132449;margin-right:1mm}
 .oc-dua{margin-top:4mm}
 .oc-dua ul{list-style:none;padding-left:0}
 .oc-dua li{margin-bottom:.8mm;display:flex;gap:1.6mm;align-items:flex-start}
 .oc-dua li .oc-mini{flex:none;margin:.3mm 0 0}
-.oc-mini{display:inline-grid;place-items:center;width:4.2mm;height:4.2mm;margin-right:1.6mm;border-radius:1.1mm;background:#132449;color:#fff;font:800 6.4pt/1 "Plus Jakarta Sans",Arial,sans-serif;vertical-align:.2mm}
+.oc-mini{display:inline-grid;place-items:center;width:4.2mm;height:4.2mm;border-radius:1.1mm;background:#132449;color:#fff;font:800 6.4pt/1 "Plus Jakarta Sans",Arial,sans-serif}
 
 </style>
 </head>
@@ -8713,70 +8719,97 @@ function ocTombol(e) {
   }
 }
 
-/* ================= Laporan OCEAN: profil lima dimensi dan interpretasi ================= */
-// Definisi mengacu pada Big Five Inventory (John & Srivastava, 1999); interpretasi ditulis untuk konteks kerja.
+/* ================= Laporan OCEAN: profil lima dimensi dan interpretasi =================
+   Setiap dimensi dibaca sebagai rentang dua arah, bukan "makin tinggi makin baik". Kedua ujung punya kekuatan,
+   hal yang perlu diperhatikan, dan jenis pekerjaan yang sesuai. Kesesuaian ditentukan oleh tuntutan jabatan. */
 const OCEAN_INFO = {
-  O: { en: 'Openness to Experience', id: 'Keterbukaan',
-    def: 'Keluasan minat dan rasa ingin tahu terhadap ide, pengalaman, dan cara baru, termasuk imajinasi, kreativitas, dan apresiasi pada seni.',
-    teks: ['Lebih nyaman dengan hal yang sudah dikenal dan terbukti. Cenderung praktis dan konkret, menyukai cara kerja yang jelas dan rutin, serta berhati-hati terhadap perubahan atau gagasan yang belum teruji.',
-      'Cukup terbuka terhadap ide dan cara baru, tetapi tetap mempertimbangkan kepraktisannya. Dapat bekerja dengan rutinitas maupun menyesuaikan diri ketika ada perubahan.',
+  O: { en: 'Openness to Experience', kiri: 'Praktis', kanan: 'Eksploratif',
+    dKiri: 'Menyukai hal yang sudah dikenal dan terbukti; konkret, realistis, dan nyaman dengan cara kerja yang jelas.',
+    dKanan: 'Ingin tahu, imajinatif, dan senang mencoba ide, pengalaman, serta cara kerja baru.',
+    teks: ['Lebih nyaman dengan hal yang sudah dikenal dan terbukti. Praktis dan konkret, menyukai cara kerja yang jelas dan konsisten, serta mempertimbangkan perubahan dengan hati-hati sebelum menerimanya.',
+      'Cukup terbuka terhadap ide dan cara baru, tetapi tetap mempertimbangkan kepraktisannya. Dapat menjalankan rutinitas maupun menyesuaikan diri ketika ada perubahan.',
       'Memiliki rasa ingin tahu yang besar, imajinatif, dan senang mempelajari hal baru. Mudah menerima gagasan dan perubahan, menyukai variasi, serta cenderung mencari cara baru dalam menyelesaikan pekerjaan.'],
-    kuat: [['Konsisten pada pekerjaan yang terstandar', 'Realistis dan berpijak pada cara yang sudah terbukti'], [], ['Kreatif dan mampu memunculkan ide baru', 'Cepat belajar dan mudah beradaptasi dengan perubahan']],
-    awas: [['Perlu waktu untuk menerima perubahan dan cara kerja baru', 'Kurang tertarik mencari alternatif di luar kebiasaan'], [], ['Mudah bosan dengan pekerjaan yang rutin', 'Perlu menyeimbangkan ide dengan kelayakan pelaksanaannya']] },
-  C: { en: 'Conscientiousness', id: 'Ketelitian',
-    def: 'Kemampuan mengendalikan diri untuk bekerja secara teratur, teliti, bertanggung jawab, dan tekun sampai tujuan tercapai.',
-    teks: ['Cenderung spontan dan fleksibel, tetapi kurang terstruktur dalam mengatur pekerjaan. Dapat kurang teliti, mudah teralihkan, atau menunda, sehingga membutuhkan target yang jelas dan pemantauan.',
-      'Cukup teratur dan bertanggung jawab dalam menyelesaikan pekerjaan. Dapat bekerja terencana, tetapi pada kondisi tertentu masih membutuhkan pengingat atau struktur dari luar.',
+    sesuai: ['Pekerjaan dengan prosedur baku dan hasil yang terukur, seperti operasional, administrasi, produksi, keuangan, atau kontrol mutu.',
+      'Peran yang memadukan pelaksanaan yang konsisten dengan perbaikan proses secara bertahap.',
+      'Pekerjaan yang menuntut ide dan pembaruan, seperti riset dan pengembangan, desain, strategi, pemasaran, atau pengembangan produk.'],
+    kuat: [['Konsisten dan dapat diandalkan pada pekerjaan berprosedur', 'Realistis dan berpijak pada cara yang sudah terbukti'], ['Dapat menjalankan cara kerja yang ada sambil terbuka pada perbaikan'], ['Kreatif dan mampu memunculkan ide baru', 'Cepat belajar dan mudah beradaptasi dengan perubahan']],
+    awas: [['Perlu waktu dan penjelasan saat cara kerja berubah', 'Kurang tertarik mencari alternatif di luar kebiasaan'], [], ['Mudah bosan dengan pekerjaan yang rutin', 'Perlu menyeimbangkan ide dengan kelayakan pelaksanaannya']] },
+  C: { en: 'Conscientiousness', kiri: 'Fleksibel', kanan: 'Terstruktur',
+    dKiri: 'Spontan dan luwes; nyaman berimprovisasi, berganti tugas, dan menyesuaikan rencana dengan cepat.',
+    dKanan: 'Teratur, teliti, dan terencana; tekun menyelesaikan tugas hingga tuntas sesuai rencana dan standar.',
+    teks: ['Spontan dan fleksibel; nyaman berganti tugas dan menyesuaikan rencana dengan cepat. Lebih mengandalkan improvisasi daripada perencanaan rinci, sehingga pada pekerjaan yang menuntut ketelitian tinggi terbantu oleh target dan struktur yang jelas.',
+      'Cukup teratur dan bertanggung jawab dalam menyelesaikan pekerjaan, tanpa menjadi kaku terhadap rencana. Pada kondisi tertentu masih terbantu oleh pengingat atau struktur dari luar.',
       'Teratur, teliti, dan dapat diandalkan. Merencanakan pekerjaan dengan baik, tekun menyelesaikan tugas hingga tuntas, dan memiliki disiplin diri yang kuat.'],
-    kuat: [['Fleksibel dan mampu bertindak spontan', 'Tidak mudah tertekan oleh perubahan rencana'], [], ['Dapat diandalkan dan menyelesaikan tugas sesuai target', 'Rapi dan teliti dalam bekerja']],
-    awas: [['Perlu target, tenggat, dan pemantauan yang jelas', 'Berisiko kurang teliti dan menunda pekerjaan'], [], ['Dapat terlalu perfeksionis atau kaku terhadap rencana', 'Bisa sulit menyesuaikan diri saat prioritas berubah mendadak']] },
-  E: { en: 'Extraversion', id: 'Ekstraversi',
-    def: 'Kecenderungan mencari dan menikmati interaksi sosial, ditandai dengan energi, antusiasme, banyak bicara, dan ketegasan dalam kelompok.',
-    teks: ['Cenderung pendiam, tenang, dan lebih nyaman bekerja sendiri atau dalam kelompok kecil. Berpikir dulu sebelum berbicara, tidak suka menjadi pusat perhatian, dan membutuhkan waktu sendiri untuk memulihkan energi.',
+    sesuai: ['Lingkungan yang cepat berubah dan menuntut improvisasi, seperti penanganan situasi mendadak, kegiatan lapangan, atau pekerjaan kreatif dengan alur yang longgar.',
+      'Pekerjaan yang membutuhkan keteraturan dasar tetapi tetap memberi ruang untuk penyesuaian.',
+      'Pekerjaan yang menuntut ketelitian, kepatuhan prosedur, dan perencanaan, seperti keuangan, audit, legal, kontrol mutu, atau manajemen proyek.'],
+    kuat: [['Fleksibel dan cepat menyesuaikan diri dengan perubahan rencana', 'Nyaman berimprovisasi dalam situasi yang tidak terduga'], ['Cukup teratur tanpa menjadi kaku terhadap rencana'], ['Dapat diandalkan dan menyelesaikan tugas sesuai target', 'Rapi dan teliti dalam bekerja']],
+    awas: [['Terbantu oleh target, tenggat, dan struktur yang jelas', 'Detail kecil dan tenggat dapat terlewat bila tidak dipantau'], [], ['Dapat terlalu perfeksionis atau kaku terhadap rencana', 'Bisa sulit menyesuaikan diri saat prioritas berubah mendadak']] },
+  E: { en: 'Extraversion', kiri: 'Introver', kanan: 'Ekstrover',
+    dKiri: 'Tenang dan reflektif; mendapat energi dari bekerja sendiri atau dalam kelompok kecil, berpikir sebelum berbicara.',
+    dKanan: 'Aktif dan ekspresif; mendapat energi dari berinteraksi dengan banyak orang, mudah memulai percakapan.',
+    teks: ['Tenang dan reflektif, lebih nyaman bekerja sendiri atau dalam kelompok kecil. Berpikir dulu sebelum berbicara, tidak mencari perhatian, dan memulihkan energi dengan waktu sendiri.',
       'Dapat menyesuaikan diri, baik dalam situasi sosial maupun saat bekerja sendiri. Cukup nyaman berinteraksi, tetapi juga dapat fokus pada pekerjaan yang membutuhkan konsentrasi mandiri.',
       'Aktif, energik, dan senang berinteraksi dengan banyak orang. Mudah memulai percakapan, berani menyampaikan pendapat, dan mampu membangkitkan semangat orang di sekitarnya.'],
-    kuat: [['Mampu fokus dan bekerja mandiri dalam waktu lama', 'Pendengar yang baik dan berpikir sebelum berbicara'], [], ['Mudah membangun relasi dan jejaring', 'Mampu memotivasi dan menghidupkan suasana tim']],
+    sesuai: ['Pekerjaan yang menuntut konsentrasi mandiri dan analisis mendalam, seperti analisis data, pemrograman, penelitian, penulisan, atau pekerjaan teknis.',
+      'Peran yang menggabungkan kerja mandiri dengan koordinasi dan komunikasi rutin.',
+      'Pekerjaan yang banyak berhubungan dengan orang, seperti penjualan, layanan pelanggan, kehumasan, pelatihan, atau koordinasi tim.'],
+    kuat: [['Mampu fokus dan bekerja mandiri dalam waktu lama', 'Pendengar yang baik dan berpikir sebelum berbicara'], ['Nyaman berpindah antara kerja mandiri dan kerja bersama orang lain'], ['Mudah membangun relasi dan jejaring', 'Mampu memotivasi dan menghidupkan suasana tim']],
     awas: [['Cenderung menahan pendapat dalam kelompok besar', 'Membutuhkan waktu untuk membangun relasi baru'], [], ['Kurang sabar dengan pekerjaan sepi yang menuntut konsentrasi lama', 'Perlu menjaga keseimbangan antara berbicara dan mendengarkan']] },
-  A: { en: 'Agreeableness', id: 'Keramahan',
-    def: 'Orientasi terhadap orang lain yang ditandai dengan kepercayaan, kepedulian, sikap pemaaf, kesediaan bekerja sama, dan menghindari pertentangan.',
-    teks: ['Cenderung kritis, kompetitif, dan lugas dalam menyampaikan pendapat. Tidak mudah percaya dan lebih mengutamakan tugas atau kepentingannya daripada menjaga keharmonisan, sehingga dapat terkesan kurang hangat.',
+  A: { en: 'Agreeableness', kiri: 'Lugas', kanan: 'Akomodatif',
+    dKiri: 'Kritis, tegas, dan berorientasi pada tugas; menyampaikan pendapat berbeda secara langsung dan tidak mudah terpengaruh.',
+    dKanan: 'Hangat, percaya, dan kooperatif; mengutamakan kerja sama dan keharmonisan hubungan.',
+    teks: ['Lugas, kritis, dan berorientasi pada tugas. Berani menyampaikan pendapat yang berbeda dan tidak mudah terpengaruh; lebih mengutamakan objektivitas daripada menjaga suasana, sehingga dapat terkesan kurang hangat.',
       'Cukup kooperatif dan peduli pada orang lain, tetapi tetap mampu bersikap tegas dan menyampaikan ketidaksetujuan bila diperlukan.',
       'Hangat, peduli, dan mudah bekerja sama. Mempercayai orang lain, pemaaf, dan berusaha menjaga hubungan yang harmonis dalam tim.'],
-    kuat: [['Tegas, kritis, dan objektif dalam menilai', 'Berani menyampaikan ketidaksetujuan dan bernegosiasi'], [], ['Kooperatif dan mendukung kerja tim', 'Peka terhadap kebutuhan orang lain']],
+    sesuai: ['Pekerjaan yang menuntut sikap tegas dan objektif, seperti negosiasi, audit, penagihan, pengadaan, atau peran yang harus mengambil keputusan sulit.',
+      'Peran yang menuntut kerja sama sekaligus kemampuan bersikap tegas saat diperlukan.',
+      'Pekerjaan yang menuntut kepedulian dan kerja sama, seperti layanan, pendampingan, SDM, pendidikan, atau tim yang sangat kolaboratif.'],
+    kuat: [['Tegas, kritis, dan objektif dalam menilai', 'Berani menyampaikan ketidaksetujuan dan bernegosiasi'], ['Dapat bekerja sama sambil tetap menyampaikan pendapat yang berbeda'], ['Kooperatif dan mendukung kerja tim', 'Peka terhadap kebutuhan orang lain']],
     awas: [['Dapat terkesan kurang hangat atau konfrontatif', 'Perlu memperhatikan cara menyampaikan kritik agar kerja sama tetap terjaga'], [], ['Bisa sulit menolak permintaan atau menyampaikan kritik', 'Cenderung menghindari konflik yang sebenarnya perlu diselesaikan']] },
-  N: { en: 'Neuroticism', id: 'Neurotisisme',
-    def: 'Kecenderungan mengalami emosi negatif seperti cemas, tegang, khawatir, dan suasana hati yang mudah berubah. Skor rendah menunjukkan stabilitas emosi.',
-    teks: ['Tenang, stabil secara emosional, dan tidak mudah cemas. Mampu menghadapi tekanan dan situasi sulit dengan kepala dingin, serta cepat pulih dari kejadian yang tidak menyenangkan.',
+  N: { en: 'Neuroticism', kiri: 'Tenang', kanan: 'Peka',
+    dKiri: 'Stabil secara emosional; jarang cemas dan cepat pulih dari kejadian yang tidak menyenangkan.',
+    dKanan: 'Peka terhadap tekanan dan perubahan suasana; waspada dan memikirkan hal yang dapat salah.',
+    teks: ['Tenang dan stabil secara emosional. Tidak mudah cemas, mampu menghadapi tekanan dengan kepala dingin, dan cepat pulih dari kejadian yang tidak menyenangkan. Karena jarang merasa khawatir, kadang kurang mengantisipasi risiko.',
       'Umumnya dapat mengelola emosi dengan baik. Pada tekanan yang tinggi atau berkepanjangan dapat merasa cemas atau tegang, tetapi masih dapat mengendalikannya.',
-      'Lebih peka terhadap tekanan dan mudah merasa cemas, tegang, atau khawatir. Suasana hati dapat berubah-ubah, sehingga situasi yang menekan lebih mudah memengaruhi kinerja dan perlu diimbangi dukungan dalam mengelola stres.'],
-    kuat: [['Tetap tenang di bawah tekanan', 'Stabil dan tidak mudah terpancing emosi'], [], ['Peka terhadap risiko dan berhati-hati', 'Waspada terhadap hal yang dapat salah']],
-    awas: [['Dapat kurang peka terhadap risiko atau tanda bahaya', 'Bisa terkesan terlalu santai pada situasi yang mendesak'], [], ['Mudah cemas dan tegang dalam situasi menekan', 'Membutuhkan dukungan dan strategi pengelolaan stres']] }
+      'Peka terhadap tekanan dan perubahan suasana; waspada dan cenderung memikirkan hal yang dapat salah. Dalam tekanan yang tinggi atau berkepanjangan lebih mudah merasa cemas atau tegang, sehingga terbantu oleh lingkungan yang jelas dan dukungan dalam mengelola stres.'],
+    sesuai: ['Pekerjaan dengan tekanan tinggi atau situasi darurat, seperti operasional lapangan, penanganan keluhan, atau peran yang menuntut keputusan cepat.',
+      'Sebagian besar pekerjaan dengan tingkat tekanan yang wajar.',
+      'Pekerjaan yang membutuhkan kewaspadaan terhadap risiko dan kesalahan dengan tekanan yang terkelola, seperti kontrol mutu, keselamatan kerja, atau analisis risiko.'],
+    kuat: [['Tetap tenang di bawah tekanan', 'Stabil dan tidak mudah terpancing emosi'], ['Umumnya dapat mengelola emosi dan tekanan kerja sehari-hari'], ['Peka terhadap risiko dan berhati-hati', 'Waspada terhadap hal yang dapat salah']],
+    awas: [['Dapat kurang mengantisipasi risiko atau tanda bahaya', 'Bisa terkesan terlalu santai pada situasi yang mendesak'], [], ['Lebih mudah cemas dan tegang dalam situasi menekan', 'Terbantu oleh dukungan dan strategi pengelolaan stres']] }
 };
 const ocAngka = v => v == null ? '–' : String((Math.round(v * 100) / 100).toFixed(2)).replace('.', ',');
 // Posisi pada skala 1–5 dalam persen lebar jalur.
 const ocPersen = v => Math.max(0, Math.min(100, (v - 1) / 4 * 100));
+// Label kecenderungan dua arah: condong ke salah satu ujung, atau seimbang.
+const ocArah = (k, lv) => lv == null ? '–' : lv === 1 ? 'Seimbang' : 'Condong ' + (lv === 0 ? OCEAN_INFO[k].kiri : OCEAN_INFO[k].kanan).toLowerCase();
+const ocKutub = k => `${OCEAN_INFO[k].kiri} ↔ ${OCEAN_INFO[k].kanan}`;
 function ocProfil(dim) {
   const zona = [ocPersen(OCEAN_BATAS[0] - 0.005), ocPersen(OCEAN_BATAS[1] - 0.005)];
   return `<div class="oc-profil">
-    <div class="oc-zona-kepala"><span></span><div class="oc-zona-label"><span style="width:${zona[0]}%">Rendah</span><span style="width:${zona[1] - zona[0]}%">Sedang</span><span style="width:${100 - zona[1]}%">Tinggi</span></div><span></span></div>
+    <div class="oc-zona-kepala"><span></span><span></span><div class="oc-zona-label"><span style="width:${zona[0]}%">Condong ke kiri</span><span style="width:${zona[1] - zona[0]}%">Seimbang</span><span style="width:${100 - zona[1]}%">Condong ke kanan</span></div><span></span><span></span></div>
     ${OCEAN_URUT.map(k => { const d = dim[k] || {}, I = OCEAN_INFO[k], lv = d.tingkat;
       return `<div class="oc-baris">
-        <div class="oc-nama"><b class="oc-huruf">${k}</b><span>${I.en}<small>${I.id}</small></span></div>
-        <div class="oc-jalur"><i class="z0" style="width:${zona[0]}%"></i><i class="z1" style="left:${zona[0]}%;width:${zona[1] - zona[0]}%"></i><i class="z2" style="left:${zona[1]}%;width:${100 - zona[1]}%"></i>
+        <div class="oc-nama"><b class="oc-huruf">${k}</b><span>${I.en}</span></div>
+        <span class="oc-kutub kiri${lv === 0 ? ' aktif' : ''}">${I.kiri}</span>
+        <div class="oc-jalur"><i class="z0" style="width:${zona[0]}%"></i><i class="z1" style="left:${zona[0]}%;width:${zona[1] - zona[0]}%"></i><i class="z2" style="left:${zona[1]}%;width:${100 - zona[1]}%"></i><i class="tengah"></i>
           ${d.rata == null ? '' : `<em style="left:${ocPersen(d.rata)}%"></em>`}</div>
-        <div class="oc-nilai"><b>${ocAngka(d.rata)}</b><span class="oc-tk t${lv == null ? 'x' : lv}">${lv == null ? '–' : OCEAN_TINGKAT[lv]}</span></div>
+        <span class="oc-kutub kanan${lv === 2 ? ' aktif' : ''}">${I.kanan}</span>
+        <b class="oc-angka">${ocAngka(d.rata)}</b>
       </div>`; }).join('')}
-    <div class="oc-sumbu"><span></span><div>${[1, 2, 3, 4, 5].map(v => `<span style="left:${ocPersen(v)}%">${v}</span>`).join('')}</div><span></span></div>
+    <div class="oc-sumbu"><span></span><span></span><div>${[1, 2, 3, 4, 5].map(v => `<span style="left:${ocPersen(v)}%">${v}</span>`).join('')}</div><span></span><span></span></div>
   </div>`;
 }
-// Ringkasan: dimensi tinggi dan rendah, diurutkan dari skor terjauh dari tengah.
+// Ringkasan: kecenderungan yang menonjol (dari skor terjauh dari tengah) dan dimensi yang seimbang. Tanpa penilaian baik-buruk.
 function ocRingkas(dim) {
-  const daftar = lv => OCEAN_URUT.filter(k => dim[k] && dim[k].tingkat === lv).sort((a, b) => Math.abs(dim[b].rata - 3) - Math.abs(dim[a].rata - 3));
-  const nama = k => `${OCEAN_INFO[k].en} (${OCEAN_INFO[k].id.toLowerCase()})`, gabung = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a[0];
-  const t = daftar(2), r = daftar(0), o = [];
-  if (t.length) o.push(`Dimensi yang tinggi: <b>${gabung(t.map(nama))}</b>.`);
-  if (r.length) o.push(`Dimensi yang rendah: <b>${gabung(r.map(nama))}</b>.`);
-  if (!t.length && !r.length) o.push('Kelima dimensi berada pada tingkat sedang. Tidak ada dimensi yang menonjol; peserta cenderung menyesuaikan perilakunya dengan situasi.');
+  const ada = OCEAN_URUT.filter(k => dim[k] && dim[k].tingkat != null);
+  const condong = ada.filter(k => dim[k].tingkat !== 1).sort((a, b) => Math.abs(dim[b].rata - 3) - Math.abs(dim[a].rata - 3));
+  const seimbang = ada.filter(k => dim[k].tingkat === 1);
+  const gabung = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' dan ' + a[a.length - 1] : a[0];
+  const o = [];
+  if (condong.length) o.push(`Kecenderungan yang menonjol: ${gabung(condong.map(k => `<b>${(dim[k].tingkat === 0 ? OCEAN_INFO[k].kiri : OCEAN_INFO[k].kanan).toLowerCase()}</b> (${OCEAN_INFO[k].en})`))}.`);
+  if (seimbang.length) o.push(`Seimbang pada ${gabung(seimbang.map(k => OCEAN_INFO[k].en))}${condong.length ? '' : '; tidak ada kecenderungan yang menonjol, perilaku lebih menyesuaikan situasi'}.`);
   return o.join(' ');
 }
 function halOCEAN(H, L, h, no, klien, akhir) {
@@ -8786,26 +8819,29 @@ function halOCEAN(H, L, h, no, klien, akhir) {
   const kuat = [], awas = [];
   OCEAN_URUT.forEach(k => { const lv = dim[k] && dim[k].tingkat; if (lv == null) return; const I = OCEAN_INFO[k];
     I.kuat[lv].forEach(x => kuat.push([k, x])); I.awas[lv].forEach(x => awas.push([k, x])); });
-  const butir = a => a.length ? `<ul>${a.map(([k, x]) => `<li><b class="oc-mini">${k}</b>${esc(x)}</li>`).join('')}</ul>` : '<p>Tidak ada dimensi pada tingkat rendah atau tinggi.</p>';
+  const butir = (a, kosong) => a.length ? `<ul>${a.map(([k, x]) => `<li><b class="oc-mini">${k}</b><span>${esc(x)}</span></li>`).join('')}</ul>` : `<p>${kosong}</p>`;
+  const chip = (k, lv) => `<span class="oc-tk${lv === 1 ? ' imbang' : lv == null ? ' kosong' : ''}">${esc(ocArah(k, lv))}</span>`;
   H.push({ isi: sek(no, 'Kepribadian · Tes OCEAN', 'Hasil Tes OCEAN', `Big Five Inventory (BFI). ${N} pernyataan; peserta menilai seberapa sesuai setiap pernyataan dengan dirinya pada skala 1–5. Mengukur lima dimensi besar kepribadian (Five-Factor Model). Dikerjakan ${esc(fmtTgl(h.mulai))}, selama ${esc(durasiRingkas(dur))}${h.mode === 'Uji coba' ? ' (uji coba)' : ''}.`) + `
     ${catatan}
     ${ocProfil(dim)}
-    <p class="oc-ket">Skor tiap dimensi adalah rata-rata jawaban pada butirnya (skala 1–5); pernyataan yang berlawanan arah dibalik lebih dulu. Tingkat: Rendah 1,00–2,33 · Sedang 2,34–3,66 · Tinggi 3,67–5,00.</p>
-    <div class="oc-ringkas"><h3>Gambaran umum</h3><p>${ocRingkas(dim)}</p></div>
-    <div class="blok-alir"><h3 class="sub-judul">Arti lima dimensi</h3>
-      <table class="t-lap oc-def"><thead><tr><th>Dimensi</th><th>Pengertian</th></tr></thead><tbody>
-        ${OCEAN_URUT.map(k => `<tr><td class="oc-d"><b class="oc-huruf kecil">${k}</b><span>${OCEAN_INFO[k].en}<small>${OCEAN_INFO[k].id}</small></span></td><td>${esc(OCEAN_INFO[k].def)}</td></tr>`).join('')}
+    <p class="oc-ket">Setiap dimensi adalah rentang dua arah. Skor adalah rata-rata jawaban pada butirnya (skala 1–5; pernyataan yang berlawanan arah dibalik lebih dulu): 1,00–2,33 condong ke kiri, 2,34–3,66 seimbang, 3,67–5,00 condong ke kanan.</p>
+    <div class="oc-ringkas"><h3>Gambaran umum</h3><p>${ocRingkas(dim)}</p>
+      <p class="oc-netral">Tidak ada arah yang lebih baik. Setiap kecenderungan memiliki kekuatan dan sesuai untuk jenis pekerjaan tertentu; kesesuaian dinilai dari tuntutan jabatan.</p></div>
+    <div class="blok-alir"><h3 class="sub-judul">Dua arah setiap dimensi</h3>
+      <table class="t-lap oc-def"><thead><tr><th>Dimensi</th><th>Ke kiri (skor rendah)</th><th>Ke kanan (skor tinggi)</th></tr></thead><tbody>
+        ${OCEAN_URUT.map(k => { const I = OCEAN_INFO[k]; return `<tr><td class="oc-d"><b class="oc-huruf kecil">${k}</b><span>${I.en}<small>${ocKutub(k)}</small></span></td>
+          <td><b class="oc-pol">${I.kiri}</b>${esc(I.dKiri)}</td><td><b class="oc-pol">${I.kanan}</b>${esc(I.dKanan)}</td></tr>`; }).join('')}
       </tbody></table></div>` });
-  const isi = sek(no, 'Kepribadian · Tes OCEAN', 'Interpretasi OCEAN', 'Gambaran perilaku untuk setiap dimensi sesuai tingkat skor peserta, diikuti kekuatan dan hal yang perlu diperhatikan dalam pekerjaan.') + `
+  const isi = sek(no, 'Kepribadian · Tes OCEAN', 'Interpretasi OCEAN', 'Gambaran perilaku sesuai kecenderungan peserta pada setiap dimensi, jenis pekerjaan yang sesuai dengan kecenderungan itu, serta kekuatan dan hal yang perlu diperhatikan.') + `
     <table class="t-lap oc-int"><thead><tr><th>Dimensi</th><th class="oc-c">Skor</th><th>Gambaran</th></tr></thead><tbody>
-      ${OCEAN_URUT.map(k => { const d = dim[k] || {}, lv = d.tingkat;
-        return `<tr><td class="oc-d"><b class="oc-huruf kecil">${k}</b><span>${OCEAN_INFO[k].en}<small>${OCEAN_INFO[k].id}</small></span></td>
-          <td class="oc-c"><b>${ocAngka(d.rata)}</b><span class="oc-tk t${lv == null ? 'x' : lv}">${lv == null ? '–' : OCEAN_TINGKAT[lv]}</span></td>
-          <td>${lv == null ? 'Tidak ada jawaban pada dimensi ini.' : esc(OCEAN_INFO[k].teks[lv])}</td></tr>`; }).join('')}
+      ${OCEAN_URUT.map(k => { const d = dim[k] || {}, lv = d.tingkat, I = OCEAN_INFO[k];
+        return `<tr><td class="oc-d"><b class="oc-huruf kecil">${k}</b><span>${I.en}<small>${ocKutub(k)}</small></span></td>
+          <td class="oc-c"><b>${ocAngka(d.rata)}</b>${chip(k, lv)}</td>
+          <td>${lv == null ? 'Tidak ada jawaban pada dimensi ini.' : `${esc(I.teks[lv])}<span class="oc-sesuai"><b>Sesuai untuk</b> ${esc(I.sesuai[lv])}</span>`}</td></tr>`; }).join('')}
     </tbody></table>
     <div class="disc-dua oc-dua">
-      <div class="disc-blok kuat"><h4>Kekuatan</h4>${butir(kuat)}</div>
-      <div class="disc-blok awas"><h4>Perlu diperhatikan</h4>${butir(awas)}</div>
+      <div class="disc-blok kuat"><h4>Kekuatan dalam pekerjaan</h4>${butir(kuat, '–')}</div>
+      <div class="disc-blok awas"><h4>Hal yang perlu diperhatikan</h4>${butir(awas, 'Tidak ada kecenderungan yang menonjol.')}</div>
     </div>
     ${klien ? '' : catatanTes(h)}`;
   // Modul tanpa psikogram: kesimpulan dan tanda tangan psikolog menyusul di bawah interpretasi OCEAN.
@@ -12177,9 +12213,9 @@ const CARA_BACA = {
     ['CHANGE', 'MOST dikurangi LEAST. Dasar grafik 3, gambaran kepribadian utama.'], ['★', 'Pilihan yang tidak dihitung pada faktor mana pun.'],
     ['Garis tengah', 'Garis 0 pada grafik. Faktor di atas garis ini dianggap menonjol.'], ['Pola', 'Gabungan faktor tertinggi dan kedua tertinggi di atas garis tengah, misalnya I-D.'],
     ['Pergeseran', 'Selisih posisi suatu faktor antara grafik 1 dan 2 sebesar 2 satuan atau lebih.']],
-  ocean: [['Skor dimensi', 'Rata-rata jawaban pada butir dimensi itu, skala 1–5. Pernyataan yang berlawanan arah dibalik lebih dulu (5 menjadi 1, 4 menjadi 2).'],
-    ['Tingkat', 'Rendah 1,00–2,33; Sedang 2,34–3,66; Tinggi 3,67–5,00 (kategorisasi hipotetik dengan titik tengah 3).'],
-    ['Neuroticism', 'Skor tinggi berarti lebih mudah mengalami emosi negatif; skor rendah berarti stabil secara emosional.'],
+  ocean: [['Dua arah', 'Setiap dimensi adalah rentang dengan dua ujung, misalnya Praktis ↔ Eksploratif. Tidak ada ujung yang lebih baik; masing-masing sesuai untuk jenis pekerjaan tertentu.'],
+    ['Skor dimensi', 'Rata-rata jawaban pada butir dimensi itu, skala 1–5. Pernyataan yang berlawanan arah dibalik lebih dulu (5 menjadi 1, 4 menjadi 2).'],
+    ['Kecenderungan', '1,00–2,33 condong ke kiri; 2,34–3,66 seimbang; 3,67–5,00 condong ke kanan (kategorisasi hipotetik dengan titik tengah 3).'],
     ['Jawaban netral', 'Jumlah jawaban 3. Bila 15 atau lebih, profil cenderung datar dan perlu ditafsirkan hati-hati.']],
   papi: [['Skor faktor', 'Berapa kali pernyataan faktor itu dipilih, 0–9. Tiap faktor muncul 9 kali; jumlah 20 faktor selalu 90 bila semua nomor dijawab.'],
     ['Rendah, sedang, tinggi', 'Skor 0–3 rendah, 4–6 sedang, 7–9 tinggi. Bukan penilaian baik atau buruk; kesesuaiannya bergantung pada tuntutan posisi.'],
